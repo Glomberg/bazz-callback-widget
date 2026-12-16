@@ -36,23 +36,23 @@
 	#bazz-settings-form .option-work-time > div {
 		width: 40%;
 	}
-	/* Контейнер слайдера */
+	/* Slider container */
 	#bazz-settings-form .ui-slider {
 	    position: relative;
 		height: 3px;
 		margin: 10px 0;
 	}
-	/* Ползунок */
+	/* Slider handle */
 	#bazz-settings-form .ui-slider .ui-slider-handle {
 	    position: absolute;
 	    z-index: 2;
-	    width: 13px;   /* Задаем нужную ширину */
-	    height: 13px;  /* и высоту */
-	    background: #F1F1F1; /* картинка изображающая ползунок. Или можно залить цветом, задать бордюр и скругления */
+	    width: 13px;   /* Set the required width */
+	    height: 13px;  /* and height */
+	    background: #F1F1F1; /* Image representing the handle. Or use a solid color, border, and rounded corners */
 		border: 1px solid #23282d;
 	    cursor: pointer;
 	}
-	/* позиционируем ползунки */
+	/* Position the handles */
 	#bazz-settings-form .ui-slider-horizontal .ui-slider-handle { 
 	    top: -5px;
 	    margin-left: -6px;
@@ -67,18 +67,18 @@
 	#bazz-settings-form .ui-slider-horizontal .ui-slider-range-max {
 	    right: 0;
 	}
-	/* оформление полосы по которой ходит ползунок */
+	/* Style the track the handle moves along */
 	#bazz-settings-form .ui-widget-content { 
 	    border: 1px solid #D4D4D4;
 	    background: #fff;
 	}
-	/* оформление активного участка (между двумя ползунками) */
+	/* Style the active segment (between two handles) */
 	#bazz-settings-form .ui-widget-header { 
 	    border: 1px solid #D4D4D4;
 	    background: #23282d;
 		position: relative;
 	}
-	/* скругление для полосы слайдера */
+	/* Rounded corners for the slider track */
 	#bazz-settings-form .ui-corner-all {
 	    -moz-border-radius: 4px;
 	    -webkit-border-radius: 4px;

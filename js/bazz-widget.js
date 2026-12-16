@@ -61,7 +61,7 @@ jQuery(document).ready(function(){
 	if (bazz_options.currentLang == "RU" || bazz_options.currentLang == 'RU') {
 		if (bazz_options.bazz_in_russia == '1') {
 			jQuery("#bazz-widget-phone").mask("+7(999)999-99-99", {placeholder:"+7(___)___-__-__"});
-			jQuery(".bazz-widget-form-info").text('Нажимая кнопку, вы даете согласие на обработку своих персональных данных.');
+			jQuery(".bazz-widget-form-info").text('By clicking the button, you consent to the processing of your personal data.');
 		} else {
 			// If you ant to use masked input - uncomment section below
 			/*

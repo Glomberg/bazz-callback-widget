@@ -4,9 +4,9 @@ Plugin Name: Callback Widget – Bazz CallBack
 Plugin URI: http://viktor-web.ru
 Text Domain: bazz-callback-widget
 Domain Path: /languages
-Description: This plugin makes a simple widget for callback on your website.
+Description: Lightweight callback request widget for WordPress with email and Telegram lead notifications.
 Author: Viktor Ievlev
-Version: 4.1
+Version: 4.2
 Author URI: https://viktor-web.ru
 License: GPLv2
 */
@@ -34,14 +34,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 //current version constant
-define( 'BAZZ_WIDGET_VERSION', '4.0' );
+define( 'BAZZ_WIDGET_VERSION', '4.2' );
 
 define('BAZZ_LEAD_CENTER_API_URL', 'https://bazz-callback-bot.twc1.net/?action=forward');
+define('BAZZ_LEAD_CENTER_REGISTER_URL', 'https://bazz-callback-bot.twc1.net/api/register');
 define('BAZZ_LEAD_CENTER_TG_BOT', 'bazzCallBackBot');
 
 //activation hook
 register_activation_hook( __FILE__, 'bazz_install' );
 function bazz_install() {
+	// Generate a random site ID for new installations. Existing installations
+	// are migrated by bazz_get_site_id() and keep their old deterministic ID.
+	bazz_get_site_id();
+
 	if ( ! get_option( 'bazz_options' ) ) {
 		$bazz_options_arr = array(
 			'email'           => 'example@mail.com',
@@ -66,6 +71,12 @@ function bazz_deactivate() {
 register_uninstall_hook( __FILE__, 'bazz_uninstall' );
 function bazz_uninstall() {
 	delete_option( 'bazz_options' );
+	delete_option( 'bazz_site_id' );
+	delete_option( 'bazz_registration_token' );
+	delete_option( 'bazz_registration_token_created' );
+	delete_option( 'bazz_telegram_status' );
+	delete_option( 'bazz_telegram_connect_url' );
+	delete_option( 'bazz_telegram_connected_at' );
 }
 
 //Add new options
@@ -80,6 +91,8 @@ function bazz_new_option( $option_name, $option_value ) {
 
 add_action( 'init', 'bazz_widget_add_new_options' );
 function bazz_widget_add_new_options() {
+	bazz_get_site_id();
+
 	/* Add here new options */
 
     //Added in 3.26
@@ -142,6 +155,18 @@ function bazz_widget_admin_scripts() {
 	wp_enqueue_script( 'jquery' );
 	wp_enqueue_script( 'bazz_slider', plugins_url( 'js/jquery.ui-slider.js', __FILE__ ), 'jquery' );
 	wp_enqueue_script( 'bazz_slider_rtl', plugins_url( 'js/jquery.ui.slider-rtl.min.js', __FILE__ ), 'jquery' );
+	wp_enqueue_script( 'bazz_admin_telegram', plugins_url( 'js/bazz-admin.js', __FILE__ ), array( 'jquery' ), BAZZ_WIDGET_VERSION, true );
+	wp_localize_script(
+		'bazz_admin_telegram',
+		'bazzTelegram',
+		array(
+			'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
+			'nonce'       => wp_create_nonce( 'bazz_connect_telegram' ),
+			'status'      => bazz_get_telegram_status(),
+			'connected'   => bazz_is_telegram_connected(),
+			'connectUrl'  => 'pending' === bazz_get_telegram_status() ? bazz_get_stored_connect_url() : '',
+		)
+	);
 }
 
 //AJAX
@@ -322,6 +347,8 @@ function bazz_register_settings() {
 }
 
 function bazz_sanitize_options( $input ) {
+	$existing = get_option( 'bazz_options', array() );
+
 	$input['email']           = sanitize_email( $input['email'] );
 	$input['work_time_start'] = sanitize_text_field( $input['work_time_start'] );
 	$input['work_time_end']   = sanitize_text_field( $input['work_time_end'] );
@@ -331,6 +358,13 @@ function bazz_sanitize_options( $input ) {
 	$input['bottom']          = sanitize_text_field( $input['bottom'] );
 	$input['in_russia']       = sanitize_text_field( $input['in_russia'] );
 	$input['color_scheme']    = sanitize_text_field( $input['color_scheme'] );
+	$input['send_telegram']   = ! empty( $input['send_telegram'] ) ? '1' : '';
+
+	// The API key field is no longer rendered in the form. Keep the key saved
+	// by the bot (or entered by old plugin versions) when other settings are saved.
+	if ( ! isset( $input['api_key'] ) ) {
+		$input['api_key'] = isset( $existing['api_key'] ) ? $existing['api_key'] : '';
+	}
 
 	return $input;
 }
@@ -359,14 +393,25 @@ function bazz_menu_page() { ?>
                     echo( 'checked' );
                 } ?>
             </label>
-            <i>This function is in beta version</i>
             <div class="telegram_details">
-                <label for=""><?php _e( 'API key:', 'bazz-callback-widget' ); ?>
-                    <input type="text" name="bazz_options[api_key]" value="<?php echo esc_attr( $bazz_options['api_key'] ?? '' ); ?>"/>
-                </label>
-            <?php if (empty($bazz_options['api_key'])) { ?>
-                <a href="<?php echo bazz_get_connect_url(); ?>" target="_blank"><?php _e('Connect Telegram', 'bazz-callback-widget'); ?></a>
-            <?php }?>
+                <?php
+                $bazz_telegram_status      = bazz_get_telegram_status();
+                $bazz_telegram_connect_url = 'pending' === $bazz_telegram_status ? bazz_get_stored_connect_url() : '';
+                ?>
+                <p class="bazz-telegram-status" id="bazz-telegram-status">
+                    <?php
+                    if ( 'connected' === $bazz_telegram_status ) {
+                        echo '✅ Connected';
+                    } elseif ( 'pending' === $bazz_telegram_status ) {
+                        echo 'Waiting for confirmation…';
+                    }
+                    ?>
+                </p>
+                <p id="bazz-telegram-link-wrap"<?php echo empty( $bazz_telegram_connect_url ) ? ' style="display:none;"' : ''; ?>>
+                    <a id="bazz-telegram-link" href="<?php echo esc_url( $bazz_telegram_connect_url ? $bazz_telegram_connect_url : '#' ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $bazz_telegram_connect_url ); ?></a>
+                </p>
+                <button type="button" class="button" id="bazz-connect-telegram">Connect Telegram</button>
+                <p class="description">The button sends a request to the bot and shows a link to connect the site. The API key will be saved in the plugin automatically after confirmation.</p>
             </div>
         </div>
         <script>
@@ -374,12 +419,12 @@ function bazz_menu_page() { ?>
                 var $checkbox = $('input[name="bazz_options[send_telegram]"]');
                 var $details = $('.telegram_details');
 
-                // Функция которая показывает/скрывает в зависимости от состояния
+                // Show or hide the Telegram details depending on the checkbox state.
                 function toggleDetails() {
                     $details.toggle($checkbox.is(':checked'));
                 }
 
-                toggleDetails(); // применяем текущее состояние
+                toggleDetails(); // Apply the current state.
                 $checkbox.on('change', toggleDetails);
             });
         </script>
@@ -478,45 +523,13 @@ function bazz_menu_page() { ?>
     </form>
 <?php }
 
-// Call API site verification during api-key saving
-add_action('update_option_bazz_options', 'bazz_update_options', 10, 2);
-function bazz_update_options($old_value, $new_value) {
-    if (
-            isset($old_value['api_key'], $new_value['api_key']) &&
-            empty($old_value['api_key']) &&
-            ! empty($new_value['api_key'])
-    ) {
-        $site_id = bazz_generate_site_id();
-        $api_key = $new_value['api_key'];
-        $api_url = apply_filters('bazz_lead_center_api_url', BAZZ_LEAD_CENTER_API_URL);
-        $request_data = [
-                'timeout' => 10,
-                'headers' => [
-                        'Origin' => home_url(),
-                        'Content-Type' => 'application/json'
-                ],
-                'body' => json_encode([
-                        'api_key' => $api_key,
-                        'site_id' => $site_id,
-                        'site_url' => get_site_url(),
-                        'site_name' => get_bloginfo('name'),
-                        'verify' => 1
-                ]),
-                'sslverify' => (defined('WP_ENVIRONMENT_TYPE') && WP_ENVIRONMENT_TYPE === 'development') ? false : true
-        ];
-        $response = wp_remote_post($api_url, $request_data);
-
-        $body = json_decode(wp_remote_retrieve_body($response), true);
-    }
-}
-
 add_action('bazz_pre_send_email', 'bazz_send_telegram_lead');
 
 function bazz_send_telegram_lead() {
     $bazz_options = get_option( 'bazz_options' );
     $send_telegram = $bazz_options['send_telegram'] ?? '';
     $api_key = $bazz_options['api_key'] ?? '';
-    $site_id = bazz_generate_site_id();
+    $site_id = bazz_get_site_id();
     $api_url = apply_filters('bazz_lead_center_api_url', BAZZ_LEAD_CENTER_API_URL);
 
     if ( $send_telegram && $api_key ) {
@@ -543,22 +556,297 @@ function bazz_send_telegram_lead() {
     }
 }
 
-function bazz_get_connect_url() {
-    $botUsername = apply_filters('bazz_lead_center_tg_bot', BAZZ_LEAD_CENTER_TG_BOT);
+/**
+ * Returns the stored site ID. New installations get a random UUID. Existing
+ * installations that do not have the option yet keep the old deterministic ID
+ * so already connected sites continue to work.
+ */
+function bazz_get_site_id() {
+    $site_id = get_option( 'bazz_site_id' );
 
-    $siteId = bazz_generate_site_id();
+    if ( is_string( $site_id ) && '' !== $site_id ) {
+        return $site_id;
+    }
+
+    $site_id = false === get_option( 'bazz_options' ) ? wp_generate_uuid4() : bazz_generate_legacy_site_id();
+    update_option( 'bazz_site_id', $site_id, true );
+
+    return $site_id;
+}
+
+/**
+ * Backwards-compatible wrapper.
+ */
+function bazz_generate_site_id() {
+    return bazz_get_site_id();
+}
+
+/**
+ * The old deterministic ID. Kept only for migrating existing installations.
+ */
+function bazz_generate_legacy_site_id() {
+    $siteUrl    = get_site_url();
+    $siteName   = get_bloginfo( 'name' );
+    $adminEmail = get_option( 'admin_email' );
+
+    $siteData = $siteUrl . '|' . $siteName . '|' . $adminEmail;
+    $siteHash = hash_hmac( 'sha256', $siteData, '' );
+
+    return substr( $siteHash, 0, 16 );
+}
+
+function bazz_get_telegram_status() {
+    $options = get_option( 'bazz_options', array() );
+
+    if ( 'pending' === get_option( 'bazz_telegram_status' ) ) {
+        return 'pending';
+    }
+
+    if ( is_array( $options ) && ! empty( $options['api_key'] ) ) {
+        return 'connected';
+    }
+
+    return 'not_connected';
+}
+
+function bazz_is_telegram_connected() {
+    return 'connected' === bazz_get_telegram_status();
+}
+
+function bazz_get_stored_connect_url() {
+    $url = get_option( 'bazz_telegram_connect_url' );
+
+    return is_string( $url ) ? $url : '';
+}
+
+function bazz_get_connect_url() {
+    $stored_url = bazz_get_stored_connect_url();
+
+    if ( '' !== $stored_url ) {
+        return $stored_url;
+    }
+
+    $botUsername = apply_filters('bazz_lead_center_tg_bot', BAZZ_LEAD_CENTER_TG_BOT);
+    $siteId      = bazz_get_site_id();
 
     return "https://t.me/{$botUsername}?start=site_{$siteId}";
 }
 
-function bazz_generate_site_id() {
-    $siteUrl = get_site_url();
-    $siteName = get_bloginfo('name');
-    $adminEmail = get_option('admin_email');
-    $secretKey = '';
+/**
+ * REST API used by the Telegram bot.
+ */
+add_action( 'rest_api_init', 'bazz_register_registration_routes' );
+function bazz_register_registration_routes() {
+    register_rest_route(
+        'bazz/v1',
+        '/verify',
+        array(
+            'methods'             => 'POST',
+            'callback'            => 'bazz_rest_verify_registration',
+            'permission_callback' => 'bazz_rest_registration_token_permission',
+        )
+    );
 
-    $siteData = $siteUrl . '|' . $siteName . '|' . $adminEmail;
-    $siteHash = hash_hmac('sha256', $siteData, $secretKey);
+    register_rest_route(
+        'bazz/v1',
+        '/save-key',
+        array(
+            'methods'             => 'POST',
+            'callback'            => 'bazz_rest_save_key',
+            'permission_callback' => 'bazz_rest_registration_token_permission',
+        )
+    );
+}
 
-    return substr($siteHash, 0, 16);
+function bazz_rest_registration_token_permission( $request ) {
+    $stored_token = get_option( 'bazz_registration_token' );
+    $token        = $request->get_param( 'token' );
+
+    if (
+        ! is_string( $stored_token ) ||
+        '' === $stored_token ||
+        ! is_string( $token ) ||
+        ! hash_equals( $stored_token, $token )
+    ) {
+        return new WP_Error(
+            'bazz_invalid_registration_token',
+            __( 'Invalid registration token.', 'bazz-callback-widget' ),
+            array( 'status' => 401 )
+        );
+    }
+
+    return true;
+}
+
+function bazz_rest_verify_registration( $request ) {
+    return rest_ensure_response(
+        array(
+            'success'   => true,
+            'site_id'   => bazz_get_site_id(),
+            'site_url'  => home_url(),
+            'site_name' => get_bloginfo( 'name' ),
+            'connected' => bazz_is_telegram_connected(),
+        )
+    );
+}
+
+function bazz_rest_save_key( $request ) {
+    $api_key = $request->get_param( 'api_key' );
+
+    if ( ! is_string( $api_key ) ) {
+        return new WP_Error(
+            'bazz_invalid_api_key',
+            __( 'Invalid API key.', 'bazz-callback-widget' ),
+            array( 'status' => 400 )
+        );
+    }
+
+    $api_key = trim( sanitize_text_field( $api_key ) );
+
+    if ( ! preg_match( '/^[A-Za-z0-9._-]{16,128}$/', $api_key ) ) {
+        return new WP_Error(
+            'bazz_invalid_api_key',
+            __( 'Invalid API key.', 'bazz-callback-widget' ),
+            array( 'status' => 400 )
+        );
+    }
+
+    $options = get_option( 'bazz_options', array() );
+    if ( ! is_array( $options ) ) {
+        $options = array();
+    }
+
+    $options['api_key']       = $api_key;
+    $options['send_telegram'] = '1';
+    update_option( 'bazz_options', $options );
+
+    update_option( 'bazz_telegram_status', 'connected', false );
+    update_option( 'bazz_telegram_connected_at', time(), false );
+    delete_option( 'bazz_telegram_connect_url' );
+
+    return rest_ensure_response(
+        array(
+            'success'   => true,
+            'connected' => true,
+            'message'   => __( 'API key saved.', 'bazz-callback-widget' ),
+        )
+    );
+}
+
+/**
+ * Admin AJAX endpoint: generates a registration token, registers the site in
+ * the bot and returns the Telegram deep link.
+ */
+add_action( 'wp_ajax_bazz_connect_telegram', 'bazz_ajax_connect_telegram' );
+function bazz_ajax_connect_telegram() {
+    if (
+        ! check_ajax_referer( 'bazz_connect_telegram', 'nonce', false ) ||
+        ! current_user_can( 'manage_options' )
+    ) {
+        wp_send_json_error( array( 'message' => 'Invalid request. Please reload the page.' ), 403 );
+    }
+
+    try {
+        $token = bin2hex( random_bytes( 32 ) );
+    } catch ( Exception $e ) {
+        $token = wp_generate_password( 64, false, false );
+    }
+
+    update_option( 'bazz_registration_token', $token, false );
+    update_option( 'bazz_registration_token_created', time(), false );
+    update_option( 'bazz_telegram_status', 'pending', false );
+    delete_option( 'bazz_telegram_connect_url' );
+
+    $register_url = apply_filters( 'bazz_lead_center_register_url', BAZZ_LEAD_CENTER_REGISTER_URL );
+    $response     = wp_remote_post(
+        $register_url,
+        array(
+            'timeout'   => 15,
+            'headers'   => array(
+                'Accept'       => 'application/json',
+                'Content-Type' => 'application/json',
+                'Origin'       => home_url(),
+            ),
+            'body'      => wp_json_encode(
+                array(
+                    'token'     => $token,
+                    'site_id'   => bazz_get_site_id(),
+                    'site_url'  => home_url(),
+                    'site_name' => get_bloginfo( 'name' ),
+                )
+            ),
+            'sslverify' => ! ( defined( 'WP_ENVIRONMENT_TYPE' ) && in_array( WP_ENVIRONMENT_TYPE, array( 'development', 'local' ), true ) ),
+        )
+    );
+
+    $error_message = '';
+    $body          = array();
+
+    if ( is_wp_error( $response ) ) {
+        $error_message = $response->get_error_message();
+    } else {
+        $status_code = (int) wp_remote_retrieve_response_code( $response );
+        $body        = json_decode( wp_remote_retrieve_body( $response ), true );
+        $body        = is_array( $body ) ? $body : array();
+
+        if ( $status_code < 200 || $status_code >= 300 || empty( $body['success'] ) ) {
+            if ( ! empty( $body['error'] ) ) {
+                $error_message = (string) $body['error'];
+            } elseif ( ! empty( $body['message'] ) ) {
+                $error_message = (string) $body['message'];
+            } else {
+                $error_message = sprintf( 'HTTP %d', $status_code );
+            }
+        }
+    }
+
+    if ( '' !== $error_message ) {
+        $options = get_option( 'bazz_options', array() );
+        if ( is_array( $options ) && ! empty( $options['api_key'] ) ) {
+            update_option( 'bazz_telegram_status', 'connected', false );
+        } else {
+            delete_option( 'bazz_telegram_status' );
+        }
+
+        delete_option( 'bazz_registration_token' );
+        delete_option( 'bazz_registration_token_created' );
+        delete_option( 'bazz_telegram_connect_url' );
+
+        wp_send_json_error(
+            array( 'message' => 'Failed to register the site in the bot: ' . $error_message )
+        );
+    }
+
+    $connect_url = ! empty( $body['connect_url'] ) ? esc_url_raw( (string) $body['connect_url'] ) : bazz_get_connect_url();
+    update_option( 'bazz_telegram_connect_url', $connect_url, false );
+
+    wp_send_json_success(
+        array(
+            'status'      => 'pending',
+            'connect_url' => $connect_url,
+        )
+    );
+}
+
+/**
+ * Admin AJAX endpoint used by the settings page to poll the connection status.
+ */
+add_action( 'wp_ajax_bazz_telegram_status', 'bazz_ajax_telegram_status' );
+function bazz_ajax_telegram_status() {
+    if (
+        ! check_ajax_referer( 'bazz_connect_telegram', 'nonce', false ) ||
+        ! current_user_can( 'manage_options' )
+    ) {
+        wp_send_json_error( array( 'message' => 'Invalid request. Please reload the page.' ), 403 );
+    }
+
+    $status = bazz_get_telegram_status();
+
+    wp_send_json_success(
+        array(
+            'status'      => $status,
+            'connected'   => 'connected' === $status,
+            'connect_url' => 'pending' === $status ? bazz_get_stored_connect_url() : '',
+        )
+    );
 }

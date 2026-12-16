@@ -1,74 +1,154 @@
-=== Bazz CallBack widget ===
+=== Callback Widget – Bazz CallBack ===
 Contributors: glomberg
 Donate link: https://www.paypal.me/bazzcallback
-Tags: callback widget, call back, request callback, lead generation, contact form
-Requires at least: 3.0.1
+Tags: callback widget, callback request, call back, lead generation, telegram
+Requires at least: 4.7
 Tested up to: 7.2
-Stable tag: 4.1
+Requires PHP: 7.0
+Stable tag: 4.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Simple callback widget for WordPress. Receive customer phone numbers by email. Easy setup – just install and activate.
+Free floating callback request widget for WordPress. Capture phone leads by email or Telegram with a lightweight, customizable call-back form.
 
 == Description ==
 
-Looking for a simple callback widget for your WordPress site? Bazz CallBack allows visitors to request a callback by entering their phone number.
-You receive the details instantly by email. No complex setup – just install and activate.
-Perfect for service businesses, landing pages, and small websites that need a lightweight call back form.
+Bazz CallBack is a free plugin that adds a simple, floating callback request form to your WordPress site. Visitors leave a phone number (and optionally their name), and you receive the request instantly by email. Connect Telegram to get the same notifications in a chat.
 
-Messengers support for collect leads has been implemented - firstly for Telegram. Just get API key during the plugin settings and receive the ability to get leads directly to your messenger.
+The widget is lightweight, mobile-friendly, and easy to set up. It does not require a page builder, JavaScript configuration, or a custom form builder.
 
-Features:
-* RTL ready
+**How it works**
 
-Supported languages:
-* 🇺🇸 English
-* 🇷🇺 Russian
-* 🇺🇦 Ukrainian
-* 🇫🇷 French
-* 🇮🇹 Italian
-* 🇪🇸 Spanish (Spain)
-* 🇲🇽 Spanish (Mexico)
-* 🇩🇪 German
-* 🇸🇪 Swedish
-* 🇷🇴 Romanian
-* 🇵🇱 Polish
-* 🇳🇱 Dutch
-* 🇬🇷 Greek
-* 🇮🇷 Persian
-* 🇨🇳 Chinese
+1. A visitor clicks the floating "Call me" button.
+2. The visitor enters a phone number and an optional name.
+3. The plugin validates the request and sends it using your WordPress mail settings.
+4. If Telegram is connected, the request is also delivered to your Telegram chat.
+
+**Why use Bazz CallBack?**
+
+* Turn mobile and landing-page visitors into phone conversations.
+* Capture callback requests without building a full contact form.
+* Receive leads by email and/or Telegram.
+* Match the widget to your brand with a custom color, position, and messages.
+* Control availability with working hours and separate day/night texts.
+* Add the widget to any WordPress site with no page-builder dependency.
+
+**Features**
+
+* Floating callback button shown on the left or right.
+* Custom button color and vertical position.
+* Working hours with different messages for working and non-working time.
+* Configurable countdown timer.
+* Phone input with automatic formatting for Russian numbers.
+* Email delivery via `wp_mail`.
+* Secure Telegram connection flow with automatic API key delivery.
+* Lead requests are not stored in the WordPress database.
+* Custom `bazzSuccessSubmit` JavaScript event for analytics and conversion tracking.
+* RTL support and a multilingual interface.
+
+**Telegram integration**
+
+Connecting Telegram takes a few clicks:
+
+1. Enable the Telegram option in the plugin settings.
+2. Click "Connect Telegram" and open the generated link.
+3. Confirm the connection in the Telegram bot.
+4. The API key is saved automatically and the status changes to "✅ Connected".
+
+New callback requests are then sent to both email and Telegram. No manual API key copy-paste is required.
+
+**Who is it for?**
+
+Bazz CallBack is a good fit for service businesses, local companies, landing pages, advertising campaigns, agencies, and any WordPress site that wants a quick callback option without a heavy form builder.
+
+**Supported languages**
+
+English, Russian, Ukrainian, French, Italian, Spanish (Spain), Spanish (Mexico), German, Swedish, Romanian, Polish, Dutch, Greek, Persian, Chinese.
 
 == Installation ==
 
-Just install and activate the plugin, and the widget of a call-back Bazz CallBack will appear on your website.
+1. Go to **Plugins → Add New** and search for "Bazz CallBack", or upload the plugin ZIP file.
+2. Click **Activate**.
+3. Open **Settings → Bazz CallBack Widget**.
+4. Set the notification email, working hours, messages, color, and position.
+5. Optional: enable Telegram and click **Connect Telegram** to connect your bot.
+6. Save the changes.
+
+The callback widget will now appear on your site.
 
 == Frequently Asked Questions ==
 
 = Do not receive an email from the widget =
 
-1. Check if you entered the email address correctly in the plugin settings.
-2. If, when you click on "Waiting for a call", the cursor takes the form of an expectation and nothing happens - it means an error in the plugin code. It can be found in the PHP logs and sent to the author for the study.
-3. If upon clicking the letter is sent (the result text is displayed), but do not come to the mail, check the logs of the mail server. The message may be stuck due to incorrect mail server settings or due to the blocked sending option. On some hosting sites, the mail server works in a limited mode or specifically filters notifications from WordPress. In this case, setting up sending messages through an external SMTP server (for example gmail) can help you. The easiest way to configure this is with the appropriate plugin (see google).
-4. Finally, check your spam folder for your mail :-).
+1. Check the email address in **Settings → Bazz CallBack Widget**.
+2. Click the callback button on your site and check whether the success message is shown.
+3. If the success message appears but no email arrives, check your spam folder and the mail logs on your host. Some hosting providers limit or block WordPress email. Install an SMTP plugin and send mail through a reliable SMTP server if needed.
 
-= How to attach google/yandex targets? =
+= How do I connect Telegram? =
 
-The plugin has a custom event "bazzSuccessSubmit" triggered on success submitting the form. So you can listen to this event and handle it then it triggered.
-For example to follow yandex targets put on you page this code:
-(replace ID and name of target to yours)
+1. In **Settings → Bazz CallBack Widget**, enable "To send the message to Telegram messenger".
+2. Click **Connect Telegram**.
+3. Open the generated Telegram link and confirm the connection in the bot.
+4. Return to the settings page. The status should show "✅ Connected".
+
+The API key is delivered automatically through the plugin's REST endpoints, so there is no need to paste it manually.
+
+= How do I track callback submissions in Google Analytics or Yandex Metrica? =
+
+The plugin fires the `bazzSuccessSubmit` JavaScript event after a successful submission. Add a listener to your site:
+
+```javascript
+document.addEventListener( 'bazzSuccessSubmit', function ( event ) {
+	// Google Analytics 4 (if gtag is available)
+	if ( typeof gtag === 'function' ) {
+		gtag( 'event', 'generate_lead', { event_category: 'callback' } );
+	}
+
+	// Yandex Metrica (replace the counter ID and goal name)
+	if ( typeof ym === 'function' ) {
+		ym( 111222333, 'reachGoal', 'CALLBACK_SUBMITTED' );
+	}
+} );
 ```
-document.addEventListener( 'bazzSuccessSubmit', function( event ) {
-	ym(111222333, 'reachGoal', 'NameOfTarget');
-}, false );
-```
+
+Adjust the analytics tool, counter ID, and goal name to your setup.
+
+= Does the plugin store lead data? =
+
+No. The plugin sends notifications and does not create a leads database in WordPress. You are responsible for your privacy policy and for the consent text shown to visitors.
+
+= Does the plugin work with page caching? =
+
+The front-end form uses a WordPress nonce. Some full-page caching configurations may serve an expired nonce to visitors. If submissions stop after a while, exclude pages with the widget from full-page caching or configure the cache to bypass nonce-sensitive pages.
+
+= Which versions are required? =
+
+WordPress 4.7 or newer and PHP 7.0 or newer.
 
 == Screenshots ==
 
-1. The widget looks so same
+1. Front-end callback widget with phone and name fields.
 
-2. Configuration here
+2. Plugin settings: email, working hours, appearance, and Telegram connection.
+
+== External services ==
+
+Bazz CallBack connects to external services only when you use the Telegram integration:
+
+* **Bazz CallBack bot service** (https://bazz-callback-bot.twc1.net/) — when you start the connection, the plugin sends the site URL, site name, site ID, and a registration token. When a lead is forwarded to Telegram, the plugin sends the site ID, API key, lead name, and phone number through this service.
+* **Telegram** (https://telegram.org/) — the bot service delivers notifications to the Telegram chat you confirm. Data stored in Telegram is governed by Telegram's privacy policy (https://telegram.org/privacy).
+
+Email notifications are sent through your WordPress site's mail configuration. The plugin does not store lead data in the WordPress database.
 
 == Changelog ==
+
+= 4.2 - December 16, 2026 =
+* New. Secure Telegram connection flow with automatic API key delivery.
+* New. REST endpoints for site verification and API key saving.
+* Upd. UUID site IDs for new installations; existing site IDs are preserved.
+* Upd. Manual API key field removed in favor of the automatic connection flow.
+* Upd. Telegram connection status is now shown in the settings.
+* Fix. API key is preserved when saving other plugin settings.
 
 = 4.1 - Dec 04, 2026 =
 * Fix. Some typo fixed.
@@ -106,7 +186,7 @@ document.addEventListener( 'bazzSuccessSubmit', function( event ) {
 
 = 3.18 - 06 March 2019 =
 * Fix masked input bug
-* Added Chinese language (thanks for Josh)
+* Added Chinese language (thanks to Josh)
 
 = 3.17 - 04 October 2018 =
 * Fix some grammar
@@ -127,7 +207,7 @@ document.addEventListener( 'bazzSuccessSubmit', function( event ) {
 = 3.13 - 17 January 2018 =
 * Minor fixes.
 * Added German language (thanks to Daniel)
-* IF you want to translate the plugin into your language, email me!
+* If you want to translate the plugin into your language, email me!
 
 = 3.12 - 17 November 2017 =
 * Tested up to 4.9 WordPress
@@ -136,27 +216,27 @@ document.addEventListener( 'bazzSuccessSubmit', function( event ) {
 * Change the name in the header FROM
 * Added Dutch localization (thanks to Pascal)
 * Added Polish localization (thanks Leszek Czerwiński)
-* IF you want to translate the plugin into your language, email me!
+* If you want to translate the plugin into your language, email me!
 
 
 = 3.11 - 11 October 2017 =
 * Added RTL support
 * Added Persian localization (thanks to Emad)
 * Fix minor issues
-* IF you want to translate the plugin into your language, email me!
+* If you want to translate the plugin into your language, email me!
 
 = 3.10 - 03 October 2017 =
 * Mistake fixed
 
 = 3.9 - 28 September 2017 =
-* UK localize added.
+* Ukrainian localization added.
 * Fix minor issues
 
 = 3.8 - 26 August 2017 =
-* Fixed "fixed" possition (position: fixed !important;) in CSS-file
+* Fixed "fixed" position (position: fixed !important;) in CSS file
 
 = 3.7 - 28 July 2017 =
-* Non-russion phones mask removed
+* Non-Russian phone mask removed
 * Russian 152 support.
 * Phone number in email fixed.
 
@@ -175,7 +255,7 @@ document.addEventListener( 'bazzSuccessSubmit', function( event ) {
 
 = 3.2 - 09 March 2017 =
 * The widget disabled on mobile screens
-* Stiles versions implemented
+* Style versions implemented
 * Z-index increased
 * Fix minor issues
 
@@ -203,9 +283,9 @@ document.addEventListener( 'bazzSuccessSubmit', function( event ) {
 
 = 2.0 =
 * This is the major update.
-* Locolization: dded default EN language
-* Locolization: addition RU language
-* Some options was deleted.
+* Localization: added default EN language
+* Localization: added RU language
+* Some options were removed.
 
 
 = 1.4 =
@@ -214,7 +294,7 @@ document.addEventListener( 'bazzSuccessSubmit', function( event ) {
 = 1.3 =
 * jQuery hook fixed
 * Some logic fixed
-* Right side position fixed (75рх)
+* Right side position fixed (75px)
 
 = 1.2 =
 * Selecting of working time implementing
@@ -226,3 +306,8 @@ document.addEventListener( 'bazzSuccessSubmit', function( event ) {
 
 = 1.0 =
 * Start version.
+
+== Upgrade Notice ==
+
+= 4.2 =
+Improved Telegram connection flow, automatic API key delivery, and refreshed settings UI. Existing Telegram connections continue to work with their saved API keys.
