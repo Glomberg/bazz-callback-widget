@@ -1,6 +1,5 @@
 === Callback Widget – Bazz CallBack ===
 Contributors: glomberg
-Donate link: https://www.paypal.me/bazzcallback
 Tags: callback widget, callback request, call back, lead generation, telegram
 Requires at least: 4.7
 Tested up to: 7.2
@@ -51,9 +50,9 @@ The widget is lightweight, mobile-friendly, and easy to set up. It does not requ
 Connecting Telegram takes a few clicks:
 
 1. Enable the Telegram option in the plugin settings.
-2. Click "Connect Telegram" and open the generated link.
-3. Confirm the connection in the Telegram bot.
-4. The API key is saved automatically and the status changes to "✅ Connected".
+2. Click "Connect Telegram". A full Telegram link appears in the settings.
+3. Open the link and confirm the connection in the Telegram bot.
+4. The API key is saved automatically and the settings page shows "✅ Connected".
 
 New callback requests are then sent to both email and Telegram. No manual API key copy-paste is required.
 
@@ -87,8 +86,8 @@ The callback widget will now appear on your site.
 = How do I connect Telegram? =
 
 1. In **Settings → Bazz CallBack Widget**, enable "To send the message to Telegram messenger".
-2. Click **Connect Telegram**.
-3. Open the generated Telegram link and confirm the connection in the bot.
+2. Click **Connect Telegram**. The plugin registers the site and shows the full Telegram link.
+3. Open the link and confirm the connection in the bot.
 4. Return to the settings page. The status should show "✅ Connected".
 
 The API key is delivered automatically through the plugin's REST endpoints, so there is no need to paste it manually.
@@ -148,6 +147,7 @@ Email notifications are sent through your WordPress site's mail configuration. T
 * Upd. UUID site IDs for new installations; existing site IDs are preserved.
 * Upd. Manual API key field removed in favor of the automatic connection flow.
 * Upd. Telegram connection status is now shown in the settings.
+* Upd. Telegram connection link is shown in full and strictly validated.
 * Fix. API key is preserved when saving other plugin settings.
 
 = 4.1 - Dec 04, 2026 =

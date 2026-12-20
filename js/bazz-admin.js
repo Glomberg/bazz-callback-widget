@@ -23,6 +23,10 @@
         }
     }
 
+    function isTelegramUrl(url) {
+        return typeof url === 'string' && !!config.expectedUrl && url === config.expectedUrl;
+    }
+
     function stopPolling() {
         if (pollTimer) {
             window.clearTimeout(pollTimer);
@@ -62,7 +66,7 @@
             }
 
             if (data.status === 'pending') {
-                setLink(data.connect_url || '');
+                setLink(isTelegramUrl(data.connect_url) ? data.connect_url : '');
                 setStatus('Waiting for confirmation…');
                 scheduleNextPoll();
                 return;
@@ -112,7 +116,14 @@
                 }
 
                 var data = response.data || {};
-                setLink(data.connect_url || '');
+                var connectUrl = data.connect_url || '';
+
+                if (!isTelegramUrl(connectUrl)) {
+                    setStatus('❌ Failed to get a valid Telegram connection link.');
+                    return;
+                }
+
+                setLink(connectUrl);
                 setStatus('Waiting for confirmation…');
                 startPolling();
             }).fail(function () {
@@ -123,7 +134,7 @@
         });
 
         if (config.status === 'pending') {
-            if (config.connectUrl) {
+            if (isTelegramUrl(config.connectUrl)) {
                 setLink(config.connectUrl);
             }
             setStatus('Waiting for confirmation…');

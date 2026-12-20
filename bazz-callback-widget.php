@@ -165,6 +165,7 @@ function bazz_widget_admin_scripts() {
 			'status'      => bazz_get_telegram_status(),
 			'connected'   => bazz_is_telegram_connected(),
 			'connectUrl'  => 'pending' === bazz_get_telegram_status() ? bazz_get_stored_connect_url() : '',
+			'expectedUrl' => bazz_build_connect_url(),
 		)
 	);
 }
@@ -408,7 +409,7 @@ function bazz_menu_page() { ?>
                     ?>
                 </p>
                 <p id="bazz-telegram-link-wrap"<?php echo empty( $bazz_telegram_connect_url ) ? ' style="display:none;"' : ''; ?>>
-                    <a id="bazz-telegram-link" href="<?php echo esc_url( $bazz_telegram_connect_url ? $bazz_telegram_connect_url : '#' ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $bazz_telegram_connect_url ); ?></a>
+                    <a id="bazz-telegram-link" href="<?php echo esc_url( $bazz_telegram_connect_url ? $bazz_telegram_connect_url : '#' ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $bazz_telegram_connect_url ); ?></a>
                 </p>
                 <button type="button" class="button" id="bazz-connect-telegram">Connect Telegram</button>
                 <p class="description">The button sends a request to the bot and shows a link to connect the site. The API key will be saved in the plugin automatically after confirmation.</p>
@@ -616,7 +617,14 @@ function bazz_is_telegram_connected() {
 function bazz_get_stored_connect_url() {
     $url = get_option( 'bazz_telegram_connect_url' );
 
-    return is_string( $url ) ? $url : '';
+    return is_string( $url ) && bazz_is_telegram_connect_url( $url ) ? $url : '';
+}
+
+function bazz_build_connect_url() {
+    $botUsername = apply_filters( 'bazz_lead_center_tg_bot', BAZZ_LEAD_CENTER_TG_BOT );
+    $siteId      = bazz_get_site_id();
+
+    return 'https://t.me/' . $botUsername . '?start=site_' . rawurlencode( $siteId );
 }
 
 function bazz_get_connect_url() {
@@ -626,10 +634,20 @@ function bazz_get_connect_url() {
         return $stored_url;
     }
 
-    $botUsername = apply_filters('bazz_lead_center_tg_bot', BAZZ_LEAD_CENTER_TG_BOT);
-    $siteId      = bazz_get_site_id();
+    return bazz_build_connect_url();
+}
 
-    return "https://t.me/{$botUsername}?start=site_{$siteId}";
+/**
+ * Only allow the exact Telegram URL expected for the configured bot and the
+ * current site. This prevents a compromised or misconfigured bot response from
+ * redirecting the administrator to another site or another bot.
+ */
+function bazz_is_telegram_connect_url( $url ) {
+    if ( ! is_string( $url ) ) {
+        return false;
+    }
+
+    return $url === bazz_build_connect_url();
 }
 
 /**
@@ -817,7 +835,12 @@ function bazz_ajax_connect_telegram() {
         );
     }
 
-    $connect_url = ! empty( $body['connect_url'] ) ? esc_url_raw( (string) $body['connect_url'] ) : bazz_get_connect_url();
+    $connect_url = bazz_get_connect_url();
+
+    if ( ! empty( $body['connect_url'] ) && bazz_is_telegram_connect_url( (string) $body['connect_url'] ) ) {
+        $connect_url = esc_url_raw( (string) $body['connect_url'] );
+    }
+
     update_option( 'bazz_telegram_connect_url', $connect_url, false );
 
     wp_send_json_success(
