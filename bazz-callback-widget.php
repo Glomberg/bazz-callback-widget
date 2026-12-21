@@ -575,47 +575,49 @@ function bazz_menu_page_telegram() {
 	$status_class     = $is_connected ? 'bazz-telegram-status--connected' : ( $is_pending ? 'bazz-telegram-status--pending' : 'bazz-telegram-status--not-connected' );
 	?>
     <form method="post" action="options.php" id="bazz-telegram-form">
-		<?php settings_fields( 'bazz_telegram_group' ); ?>
-        <p class="bazz-telegram-status <?php echo esc_attr( $status_class ); ?>" id="bazz-telegram-status">
-			<?php echo esc_html( bazz_get_telegram_status_label( $telegram_status ) ); ?>
-        </p>
-        <p class="bazz-telegram-message" id="bazz-telegram-message" role="status" aria-live="polite"></p>
-        <p id="bazz-telegram-link-wrap"<?php echo empty( $connect_url ) ? ' style="display:none;"' : ''; ?>>
-            <a id="bazz-telegram-link" class="button button-primary" href="<?php echo esc_url( $connect_url ? $connect_url : '#' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open Telegram', 'bazz-callback-widget' ); ?></a>
-        </p>
-		<?php if ( ! $is_connected ) : ?>
-            <button type="button" class="button<?php echo $is_pending ? '' : ' button-primary'; ?>" id="bazz-connect-telegram"><?php echo $is_pending ? esc_html__( 'Restart connection', 'bazz-callback-widget' ) : esc_html__( 'Connect Telegram', 'bazz-callback-widget' ); ?></button>
-            <p class="description"><?php esc_html_e( 'Connects the site through the Telegram bot. The API key is saved automatically after confirmation.', 'bazz-callback-widget' ); ?></p>
-		<?php endif; ?>
-
-        <p>
-            <label for="bazz-telegram-send">
-                <input type="hidden" name="bazz_telegram_options[send_telegram_initial]" value="<?php echo esc_attr( $telegram_options['send_telegram'] ); ?>" />
-                <input type="checkbox" name="bazz_telegram_options[send_telegram]" id="bazz-telegram-send" value="1" <?php checked( '1', $telegram_options['send_telegram'] ); ?> />
-				<?php esc_html_e( 'Send callback requests to Telegram', 'bazz-callback-widget' ); ?>
-            </label>
-        </p>
-
-        <details class="bazz-telegram-manual">
-            <summary><?php esc_html_e( 'Enter API key manually', 'bazz-callback-widget' ); ?></summary>
-            <p>
-                <label for="bazz-telegram-key"><?php esc_html_e( 'API key', 'bazz-callback-widget' ); ?></label>
-                <input type="password" name="bazz_telegram_options[api_key]" id="bazz-telegram-key" value="" class="regular-text" autocomplete="off" placeholder="<?php echo esc_attr( $key_hint ); ?>" />
+        <div class="form-table">
+            <?php settings_fields( 'bazz_telegram_group' ); ?>
+            <p class="bazz-telegram-status <?php echo esc_attr( $status_class ); ?>" id="bazz-telegram-status">
+                <?php echo esc_html( bazz_get_telegram_status_label( $telegram_status ) ); ?>
             </p>
-            <p class="description"><?php esc_html_e( 'Leave this field empty to keep the current key.', 'bazz-callback-widget' ); ?></p>
-        </details>
+            <p class="bazz-telegram-message" id="bazz-telegram-message" role="status" aria-live="polite"></p>
+            <p id="bazz-telegram-link-wrap"<?php echo empty( $connect_url ) ? ' style="display:none;"' : ''; ?>>
+                <a id="bazz-telegram-link" class="button button-primary" href="<?php echo esc_url( $connect_url ? $connect_url : '#' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open Telegram', 'bazz-callback-widget' ); ?></a>
+            </p>
+            <?php if ( ! $is_connected ) : ?>
+                <button type="button" class="button<?php echo $is_pending ? '' : ' button-primary'; ?>" id="bazz-connect-telegram"><?php echo $is_pending ? esc_html__( 'Restart connection', 'bazz-callback-widget' ) : esc_html__( 'Connect Telegram', 'bazz-callback-widget' ); ?></button>
+                <p class="description"><?php esc_html_e( 'Connects the site through the Telegram bot. The API key is saved automatically after confirmation.', 'bazz-callback-widget' ); ?></p>
+            <?php endif; ?>
 
-		<?php if ( $is_connected ) : ?>
-        <details class="bazz-telegram-manage">
-            <summary><?php esc_html_e( 'Manage connection', 'bazz-callback-widget' ); ?></summary>
-            <p class="description"><?php esc_html_e( 'Disconnecting removes the stored API key from this site. Telegram notifications will stop until you connect again.', 'bazz-callback-widget' ); ?></p>
-            <button type="button" class="button" id="bazz-disconnect-telegram"><?php esc_html_e( 'Disconnect Telegram', 'bazz-callback-widget' ); ?></button>
-        </details>
-		<?php endif; ?>
+            <p>
+                <label for="bazz-telegram-send">
+                    <input type="hidden" name="bazz_telegram_options[send_telegram_initial]" value="<?php echo esc_attr( $telegram_options['send_telegram'] ); ?>" />
+                    <input type="checkbox" name="bazz_telegram_options[send_telegram]" id="bazz-telegram-send" value="1" <?php checked( '1', $telegram_options['send_telegram'] ); ?> />
+                    <?php esc_html_e( 'Send callback requests to Telegram', 'bazz-callback-widget' ); ?>
+                </label>
+            </p>
 
-        <p class="submit">
-            <input type="submit" class="button<?php echo $is_connected ? ' button-primary' : ''; ?>" value="<?php esc_attr_e( 'Save', 'bazz-callback-widget' ); ?>" />
-        </p>
+            <details class="bazz-telegram-manual">
+                <summary><?php esc_html_e( 'Enter API key manually', 'bazz-callback-widget' ); ?></summary>
+                <p>
+                    <label for="bazz-telegram-key"><?php esc_html_e( 'API key', 'bazz-callback-widget' ); ?></label>
+                    <input type="password" name="bazz_telegram_options[api_key]" id="bazz-telegram-key" value="" class="regular-text" autocomplete="off" placeholder="<?php echo esc_attr( $key_hint ); ?>" />
+                </p>
+                <p class="description"><?php esc_html_e( 'Leave this field empty to keep the current key.', 'bazz-callback-widget' ); ?></p>
+            </details>
+
+            <?php if ( $is_connected ) : ?>
+            <details class="bazz-telegram-manage">
+                <summary><?php esc_html_e( 'Manage connection', 'bazz-callback-widget' ); ?></summary>
+                <p class="description"><?php esc_html_e( 'Disconnecting removes the stored API key from this site. Telegram notifications will stop until you connect again.', 'bazz-callback-widget' ); ?></p>
+                <button type="button" class="button" id="bazz-disconnect-telegram"><?php esc_html_e( 'Disconnect Telegram', 'bazz-callback-widget' ); ?></button>
+            </details>
+            <?php endif; ?>
+
+            <p class="submit">
+                <input type="submit" class="button<?php echo $is_connected ? ' button-primary' : ''; ?>" value="<?php esc_attr_e( 'Save', 'bazz-callback-widget' ); ?>" />
+            </p>
+        </div>
     </form>
 	<?php
 }
