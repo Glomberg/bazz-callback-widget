@@ -49,7 +49,7 @@ function bazz_install() {
 
 	if ( ! get_option( 'bazz_options' ) ) {
 		$bazz_options_arr = array(
-			'email'           => 'example@mail.com',
+			'email'           => '',
 			'work_time_start' => '9',
 			'work_time_end'   => '21',
 			'time'            => '48',
@@ -456,8 +456,14 @@ function bazz_menu_page() {
                 </tr>
                 <tr class="option-email">
                     <th scope="row"><label for="bazz-email"><?php _e( 'To send the message to:', 'bazz-callback-widget' ); ?></label></th>
-                    <td><input type="email" id="bazz-email" name="bazz_options[email]"
-                               value="<?php echo esc_attr( $bazz_options['email'] ); ?>"/></td>
+                    <td><input
+                                type="email"
+                                id="bazz-email"
+                                name="bazz_options[email]"
+                                value="<?php echo esc_attr( $bazz_options['email'] ); ?>"
+                                placeholder="your@email.com"
+                        />
+                    </td>
                 </tr>
                 <tr class="option-work-time">
                     <th scope="row"><label for="work-time-start"><?php _e( 'Specify working time:', 'bazz-callback-widget' ); ?></label></th>
