@@ -8,11 +8,15 @@ Stable tag: 4.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Free floating callback request widget for WordPress. Capture phone leads by email or Telegram with a lightweight, customizable call-back form.
+Free floating callback request widget for WordPress. Capture phone leads by email or send them straight to Telegram — lead to Telegram in a couple of clicks.
 
 == Description ==
 
-Bazz CallBack is a free plugin that adds a simple, floating callback request form to your WordPress site. Visitors leave a phone number (and optionally their name), and you receive the request instantly by email. Connect Telegram to get the same notifications in a chat.
+Bazz CallBack is a free plugin that adds a simple, floating callback request form to your WordPress site. Visitors leave a phone number (and optionally their name), and you receive the request instantly by email. Connect Telegram to send leads straight to your chat — one of the fastest ways to follow up while the request is still hot.
+
+**Leads to Telegram in a couple of clicks**
+
+Want callback leads in Telegram? Enable Telegram in the plugin settings, click **Connect Telegram**, and confirm in the bot. The API key is delivered automatically, so you can start receiving callback requests in your Telegram chat without copy-pasting keys. Leads arrive as instant messages on your phone or desktop, alongside your email notifications.
 
 The widget is lightweight, mobile-friendly, and easy to set up. It does not require a page builder, JavaScript configuration, or a custom form builder.
 
@@ -27,7 +31,7 @@ The widget is lightweight, mobile-friendly, and easy to set up. It does not requ
 
 * Turn mobile and landing-page visitors into phone conversations.
 * Capture callback requests without building a full contact form.
-* Receive leads by email and/or Telegram.
+* Receive callback leads by email or get every request straight in Telegram.
 * Match the widget to your brand with a custom color, position, and messages.
 * Control availability with working hours and separate day/night texts.
 * Add the widget to any WordPress site with no page-builder dependency.
@@ -40,21 +44,21 @@ The widget is lightweight, mobile-friendly, and easy to set up. It does not requ
 * Configurable countdown timer.
 * Phone input with automatic formatting for Russian numbers.
 * Email delivery via `wp_mail`.
-* Secure Telegram connection flow with automatic API key delivery.
+* Leads to Telegram with automatic API key delivery — no manual copy-paste for the standard connection flow.
 * Lead requests are not stored in the WordPress database.
 * Custom `bazzSuccessSubmit` JavaScript event for analytics and conversion tracking.
 * RTL support and a multilingual interface.
 
-**Telegram integration**
+**Telegram integration — lead to Telegram without a CRM**
 
-Connecting Telegram takes a few clicks:
+Get callback requests where you already chat. Connecting Telegram takes a few clicks:
 
-1. Enable the Telegram option in the plugin settings.
-2. Click "Connect Telegram". A full Telegram link appears in the settings.
+1. Open the **Telegram** tab in the plugin settings.
+2. Click **Connect Telegram**. The **Open Telegram** button appears in the settings.
 3. Open the link and confirm the connection in the Telegram bot.
-4. The API key is saved automatically and the settings page shows "✅ Connected".
+4. The API key is saved automatically and the settings page shows "Connected".
 
-New callback requests are then sent to both email and Telegram. No manual API key copy-paste is required.
+New callback requests are then sent to both email and Telegram. Each Telegram notification includes the visitor's name and phone number, so you can call back right away. No manual API key copy-paste is required.
 
 **Who is it for?**
 
@@ -70,7 +74,7 @@ English, Russian, Ukrainian, French, Italian, Spanish (Spain), Spanish (Mexico),
 2. Click **Activate**.
 3. Open **Settings → Bazz CallBack Widget**.
 4. Set the notification email, working hours, messages, color, and position.
-5. Optional: enable Telegram and click **Connect Telegram** to connect your bot.
+5. Optional: open the **Telegram** tab and click **Connect Telegram** to connect your bot.
 6. Save the changes.
 
 The callback widget will now appear on your site.
@@ -85,10 +89,10 @@ The callback widget will now appear on your site.
 
 = How do I connect Telegram? =
 
-1. In **Settings → Bazz CallBack Widget**, enable "To send the message to Telegram messenger".
-2. Click **Connect Telegram**. The plugin registers the site and shows the full Telegram link.
+1. In **Settings → Bazz CallBack Widget**, open the **Telegram** tab.
+2. Click **Connect Telegram**. The plugin registers the site and shows the **Open Telegram** button.
 3. Open the link and confirm the connection in the bot.
-4. Return to the settings page. The status should show "✅ Connected".
+4. Return to the settings page. The status should show "Connected".
 
 The API key is delivered automatically through the plugin's REST endpoints, so there is no need to paste it manually.
 
@@ -128,7 +132,7 @@ WordPress 4.7 or newer and PHP 7.0 or newer.
 
 1. Front-end callback widget with phone and name fields.
 
-2. Plugin settings: email, working hours, appearance, and Telegram connection.
+2. Plugin settings: General and Telegram tabs, working hours, appearance, and Telegram connection.
 
 == External services ==
 
@@ -141,14 +145,23 @@ Email notifications are sent through your WordPress site's mail configuration. T
 
 == Changelog ==
 
-= 4.2 - December 16, 2026 =
+= 4.2 - December 21, 2026 =
+* New. Leads to Telegram: connect the Bazz CallBack bot and receive callback requests directly in your Telegram chat.
 * New. Secure Telegram connection flow with automatic API key delivery.
-* New. REST endpoints for site verification and API key saving.
-* Upd. UUID site IDs for new installations; existing site IDs are preserved.
-* Upd. Manual API key field removed in favor of the automatic connection flow.
-* Upd. Telegram connection status is now shown in the settings.
-* Upd. Telegram connection link is shown in full and strictly validated.
-* Fix. API key is preserved when saving other plugin settings.
+* New. REST endpoints for site verification and API key saving, protected by a per-site registration token.
+* New. Admin AJAX handlers for connecting Telegram, disconnecting it, and polling the connection status.
+* New. Separate General and Telegram settings tabs with a connection status indicator.
+* New. Uninstall now removes all plugin options, including the site ID, registration token, and Telegram connection data.
+* Upd. New installations receive random UUID site IDs; existing site IDs are preserved.
+* Upd. Telegram settings are stored separately from the widget settings, with automatic fallback to legacy values.
+* Upd. Settings page rebuilt with the standard WordPress form-table layout, clearer labels, and an improved working-hours slider.
+* Upd. Telegram connect links are validated against the configured bot and current site before use.
+* Upd. The admin script handles Telegram connect, disconnect, and status polling with translated messages.
+* Fix. Saving general settings no longer overwrites or clears the Telegram API key.
+* Fix. A stale settings form can no longer overwrite a newer Telegram connection state.
+* Fix. Disconnecting Telegram clears stored keys, tokens, and connection data.
+* Fix. API key format is validated before saving; the previous key is kept when validation fails.
+* Fix. Plugin version constant now matches the plugin header.
 
 = 4.1 - Dec 04, 2026 =
 * Fix. Some typo fixed.
@@ -310,4 +323,4 @@ Email notifications are sent through your WordPress site's mail configuration. T
 == Upgrade Notice ==
 
 = 4.2 =
-Improved Telegram connection flow, automatic API key delivery, and refreshed settings UI. Existing Telegram connections continue to work with their saved API keys.
+Leads to Telegram in a couple of clicks: connect the Bazz CallBack bot and receive callback requests directly in your Telegram chat. The settings page now has separate General and Telegram tabs, and existing Telegram connections continue to work with their saved API keys.
