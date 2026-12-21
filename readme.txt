@@ -134,13 +134,6 @@ WordPress 4.7 or newer and PHP 7.0 or newer.
 
 2. Plugin settings: General and Telegram tabs, working hours, appearance, and Telegram connection.
 
-== External services ==
-
-Bazz CallBack connects to external services only when you use the Telegram integration:
-
-* **Bazz CallBack bot service** (https://bazz-callback-bot.twc1.net/) — when you start the connection, the plugin sends the site URL, site name, site ID, and a registration token. When a lead is forwarded to Telegram, the plugin sends the site ID, API key, lead name, and phone number through this service.
-* **Telegram** (https://telegram.org/) — the bot service delivers notifications to the Telegram chat you confirm. Data stored in Telegram is governed by Telegram's privacy policy (https://telegram.org/privacy).
-
 Email notifications are sent through your WordPress site's mail configuration. The plugin does not store lead data in the WordPress database.
 
 == Changelog ==
