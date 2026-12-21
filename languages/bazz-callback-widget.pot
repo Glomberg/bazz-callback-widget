@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-03-19 08:55+0000\n"
+"POT-Creation-Date: 2026-12-21 15:55+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -167,6 +167,142 @@ msgstr ""
 
 #: bazz-callback-widget.php:422
 msgid "Save"
+msgstr ""
+
+#: bazz-callback-widget.php:168
+msgid "Could not wait for confirmation. Reload the page or try again."
+msgstr ""
+
+#: bazz-callback-widget.php:169
+msgid "Save the API key first, then connect Telegram."
+msgstr ""
+
+#: bazz-callback-widget.php:170
+msgid "Sending request…"
+msgstr ""
+
+#: bazz-callback-widget.php:171
+msgid "Failed to connect Telegram."
+msgstr ""
+
+#: bazz-callback-widget.php:172
+msgid "Failed to connect Telegram. Please try again."
+msgstr ""
+
+#: bazz-callback-widget.php:173
+msgid "Disconnect Telegram? The stored API key will be removed from this site."
+msgstr ""
+
+#: bazz-callback-widget.php:174
+msgid "Disconnecting…"
+msgstr ""
+
+#: bazz-callback-widget.php:175
+msgid "Failed to disconnect Telegram."
+msgstr ""
+
+#: bazz-callback-widget.php:176
+msgid "Failed to disconnect Telegram. Please try again."
+msgstr ""
+
+#: bazz-callback-widget.php:416
+msgid "Invalid API key. The previous key was kept."
+msgstr ""
+
+#: bazz-callback-widget.php:440
+msgid "General"
+msgstr ""
+
+#: bazz-callback-widget.php:441
+msgid "Telegram"
+msgstr ""
+
+#: bazz-callback-widget.php:730
+msgid "Connected"
+msgstr ""
+
+#: bazz-callback-widget.php:734
+msgid "Waiting for confirmation…"
+msgstr ""
+
+#: bazz-callback-widget.php:737
+msgid "Not connected"
+msgstr ""
+
+#: bazz-callback-widget.php:571
+msgid "Open Telegram"
+msgstr ""
+
+#: bazz-callback-widget.php:574
+msgid "Restart connection"
+msgstr ""
+
+#: bazz-callback-widget.php:574
+msgid "Connect Telegram"
+msgstr ""
+
+#: bazz-callback-widget.php:575
+msgid ""
+"Connects the site through the Telegram bot. The API key is saved automatically "
+"after confirmation."
+msgstr ""
+
+#: bazz-callback-widget.php:582
+msgid "Send callback requests to Telegram"
+msgstr ""
+
+#: bazz-callback-widget.php:587
+msgid "Enter API key manually"
+msgstr ""
+
+#: bazz-callback-widget.php:589
+msgid "API key"
+msgstr ""
+
+#: bazz-callback-widget.php:592
+msgid "Leave this field empty to keep the current key."
+msgstr ""
+
+#: bazz-callback-widget.php:597
+msgid "Manage connection"
+msgstr ""
+
+#: bazz-callback-widget.php:598
+msgid ""
+"Disconnecting removes the stored API key from this site. Telegram notifications "
+"will stop until you connect again."
+msgstr ""
+
+#: bazz-callback-widget.php:599
+msgid "Disconnect Telegram"
+msgstr ""
+
+#: bazz-callback-widget.php:818
+msgid "Invalid registration token."
+msgstr ""
+
+#: bazz-callback-widget.php:844
+#: bazz-callback-widget.php:854
+msgid "Invalid API key."
+msgstr ""
+
+#: bazz-callback-widget.php:873
+msgid "API key saved."
+msgstr ""
+
+#: bazz-callback-widget.php:888
+#: bazz-callback-widget.php:991
+#: bazz-callback-widget.php:1025
+msgid "Invalid request. Please reload the page."
+msgstr ""
+
+#: bazz-callback-widget.php:892
+msgid "Telegram is already connected. Disconnect it first to connect again."
+msgstr ""
+
+#: bazz-callback-widget.php:962
+#, php-format
+msgid "Failed to register the site in the bot: %s"
 msgstr ""
 
 #. Name of the plugin

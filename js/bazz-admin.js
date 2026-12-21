@@ -5,26 +5,14 @@
     var pollTimer = null;
     var pollCount = 0;
     var MAX_POLLS = 200;
+    var $keyField = null;
 
-    function setStatus(text) {
-        $('#bazz-telegram-status').text(text || '');
+    function setMessage(text) {
+        $('#bazz-telegram-message').text(text || '');
     }
 
-    function setLink(url) {
-        var $wrap = $('#bazz-telegram-link-wrap');
-        var $link = $('#bazz-telegram-link');
-
-        if (url) {
-            $link.attr('href', url).text(url);
-            $wrap.show();
-        } else {
-            $link.attr('href', '#').text('');
-            $wrap.hide();
-        }
-    }
-
-    function isTelegramUrl(url) {
-        return typeof url === 'string' && !!config.expectedUrl && url === config.expectedUrl;
+    function string(key) {
+        return config.strings && config.strings[key] ? config.strings[key] : '';
     }
 
     function stopPolling() {
@@ -36,7 +24,7 @@
 
     function scheduleNextPoll() {
         if (pollCount >= MAX_POLLS) {
-            setStatus('Could not wait for confirmation. Reload the page or try again.');
+            setMessage(string('waitTimeout'));
             return;
         }
 
@@ -58,22 +46,14 @@
 
             var data = response.data || {};
 
-            if (data.connected || data.status === 'connected') {
-                stopPolling();
-                setLink('');
-                setStatus('✅ Connected');
-                return;
-            }
-
             if (data.status === 'pending') {
-                setLink(isTelegramUrl(data.connect_url) ? data.connect_url : '');
-                setStatus('Waiting for confirmation…');
                 scheduleNextPoll();
                 return;
             }
 
+            // Connected or cancelled: reload to render the server's state.
             stopPolling();
-            setStatus('');
+            window.location.reload();
         }).fail(function () {
             scheduleNextPoll();
         });
@@ -86,21 +66,27 @@
     }
 
     $(function () {
-        if (!config.ajaxUrl) {
+        if (!config.ajaxUrl || !$('#bazz-telegram-status').length) {
             return;
         }
 
+        $keyField = $('#bazz-telegram-key');
         var $button = $('#bazz-connect-telegram');
+        var $disconnect = $('#bazz-disconnect-telegram');
 
         $button.on('click', function () {
             if ($button.prop('disabled')) {
                 return;
             }
 
+            if ($keyField.length && String($keyField.val() || '').trim() !== '') {
+                setMessage(string('saveKeyFirst'));
+                return;
+            }
+
             stopPolling();
-            setLink('');
             $button.prop('disabled', true);
-            setStatus('Sending request…');
+            setMessage(string('sending'));
 
             $.post(config.ajaxUrl, {
                 action: 'bazz_connect_telegram',
@@ -109,39 +95,56 @@
                 if (!response || !response.success) {
                     var message = response && response.data && response.data.message
                         ? response.data.message
-                        : 'Failed to connect Telegram.';
+                        : string('connectFailed');
 
-                    setStatus('❌ ' + message);
+                    setMessage('❌ ' + message);
                     return;
                 }
 
-                var data = response.data || {};
-                var connectUrl = data.connect_url || '';
-
-                if (!isTelegramUrl(connectUrl)) {
-                    setStatus('❌ Failed to get a valid Telegram connection link.');
-                    return;
-                }
-
-                setLink(connectUrl);
-                setStatus('Waiting for confirmation…');
-                startPolling();
+                // Reload so the pending state (link, buttons, polling) comes from the server.
+                window.location.reload();
             }).fail(function () {
-                setStatus('❌ Failed to connect Telegram. Please try again.');
+                setMessage('❌ ' + string('connectFailedRetry'));
             }).always(function () {
                 $button.prop('disabled', false);
             });
         });
 
-        if (config.status === 'pending') {
-            if (isTelegramUrl(config.connectUrl)) {
-                setLink(config.connectUrl);
+        $disconnect.on('click', function () {
+            if ($disconnect.prop('disabled')) {
+                return;
             }
-            setStatus('Waiting for confirmation…');
+
+            if (!window.confirm(string('disconnectConfirm'))) {
+                return;
+            }
+
+            $disconnect.prop('disabled', true);
+            setMessage(string('disconnecting'));
+
+            $.post(config.ajaxUrl, {
+                action: 'bazz_disconnect_telegram',
+                nonce: config.nonce
+            }).done(function (response) {
+                if (!response || !response.success) {
+                    var message = response && response.data && response.data.message
+                        ? response.data.message
+                        : string('disconnectFailed');
+
+                    setMessage('❌ ' + message);
+                    return;
+                }
+
+                window.location.reload();
+            }).fail(function () {
+                setMessage('❌ ' + string('disconnectFailedRetry'));
+            }).always(function () {
+                $disconnect.prop('disabled', false);
+            });
+        });
+
+        if (config.status === 'pending') {
             startPolling();
-        } else if (config.status === 'connected') {
-            setLink('');
-            setStatus('✅ Connected');
         }
     });
 })(jQuery);

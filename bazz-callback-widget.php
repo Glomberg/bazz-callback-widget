@@ -77,6 +77,7 @@ function bazz_uninstall() {
 	delete_option( 'bazz_telegram_status' );
 	delete_option( 'bazz_telegram_connect_url' );
 	delete_option( 'bazz_telegram_connected_at' );
+	delete_option( 'bazz_telegram_options' );
 }
 
 //Add new options
@@ -160,12 +161,20 @@ function bazz_widget_admin_scripts() {
 		'bazz_admin_telegram',
 		'bazzTelegram',
 		array(
-			'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
-			'nonce'       => wp_create_nonce( 'bazz_connect_telegram' ),
-			'status'      => bazz_get_telegram_status(),
-			'connected'   => bazz_is_telegram_connected(),
-			'connectUrl'  => 'pending' === bazz_get_telegram_status() ? bazz_get_stored_connect_url() : '',
-			'expectedUrl' => bazz_build_connect_url(),
+			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+			'nonce'   => wp_create_nonce( 'bazz_connect_telegram' ),
+			'status'  => bazz_get_telegram_status(),
+			'strings' => array(
+				'waitTimeout'           => __( 'Could not wait for confirmation. Reload the page or try again.', 'bazz-callback-widget' ),
+				'saveKeyFirst'          => __( 'Save the API key first, then connect Telegram.', 'bazz-callback-widget' ),
+				'sending'               => __( 'Sending request…', 'bazz-callback-widget' ),
+				'connectFailed'         => __( 'Failed to connect Telegram.', 'bazz-callback-widget' ),
+				'connectFailedRetry'    => __( 'Failed to connect Telegram. Please try again.', 'bazz-callback-widget' ),
+				'disconnectConfirm'     => __( 'Disconnect Telegram? The stored API key will be removed from this site.', 'bazz-callback-widget' ),
+				'disconnecting'         => __( 'Disconnecting…', 'bazz-callback-widget' ),
+				'disconnectFailed'      => __( 'Failed to disconnect Telegram.', 'bazz-callback-widget' ),
+				'disconnectFailedRetry' => __( 'Failed to disconnect Telegram. Please try again.', 'bazz-callback-widget' ),
+			),
 		)
 	);
 }
@@ -345,6 +354,7 @@ function bazz_widget_menu() {
 
 function bazz_register_settings() {
 	register_setting( 'bazz_settings_group', 'bazz_options', 'bazz_sanitize_options' );
+	register_setting( 'bazz_telegram_group', 'bazz_telegram_options', 'bazz_sanitize_telegram_options' );
 }
 
 function bazz_sanitize_options( $input ) {
@@ -359,10 +369,12 @@ function bazz_sanitize_options( $input ) {
 	$input['bottom']          = sanitize_text_field( $input['bottom'] );
 	$input['in_russia']       = sanitize_text_field( $input['in_russia'] );
 	$input['color_scheme']    = sanitize_text_field( $input['color_scheme'] );
-	$input['send_telegram']   = ! empty( $input['send_telegram'] ) ? '1' : '';
+	// Telegram settings are saved on their own tab into bazz_telegram_options.
+	// Keep the legacy values in this option untouched when other settings are saved.
+	$input['send_telegram']   = isset( $existing['send_telegram'] ) ? $existing['send_telegram'] : '';
 
-	// The API key field is no longer rendered in the form. Keep the key saved
-	// by the bot (or entered by old plugin versions) when other settings are saved.
+	// The API key is stored in bazz_telegram_options. Keep the legacy value here
+	// so nothing is lost when other settings are saved.
 	if ( ! isset( $input['api_key'] ) ) {
 		$input['api_key'] = isset( $existing['api_key'] ) ? $existing['api_key'] : '';
 	}
@@ -370,9 +382,68 @@ function bazz_sanitize_options( $input ) {
 	return $input;
 }
 
-function bazz_menu_page() { ?>
+function bazz_sanitize_telegram_options( $input ) {
+	$input     = is_array( $input ) ? $input : array();
+	$existing  = bazz_get_telegram_options();
+	$api_key   = isset( $input['api_key'] ) && is_string( $input['api_key'] ) ? trim( sanitize_text_field( $input['api_key'] ) ) : '';
+	$saved_key = $existing['api_key'];
+	$send      = ! empty( $input['send_telegram'] ) ? '1' : '';
+
+	// Keep the current server value if the checkbox was not changed in this form.
+	// This prevents a stale page from overwriting the bot's latest change.
+	if ( isset( $input['send_telegram_initial'] ) ) {
+		$send_initial = ! empty( $input['send_telegram_initial'] ) ? '1' : '';
+		if ( $send === $send_initial ) {
+			$send = $existing['send_telegram'];
+		}
+	}
+
+	if ( '' !== $api_key ) {
+		if ( bazz_is_valid_api_key( $api_key ) ) {
+			$saved_key = $api_key;
+
+			// A manually saved key replaces a pending bot connection. Remove its
+			// token so a late bot confirmation cannot overwrite the new key.
+			delete_option( 'bazz_registration_token' );
+			delete_option( 'bazz_registration_token_created' );
+			delete_option( 'bazz_telegram_connect_url' );
+			update_option( 'bazz_telegram_status', 'connected', false );
+			update_option( 'bazz_telegram_connected_at', time(), false );
+		} else {
+			add_settings_error(
+				'bazz_telegram_options',
+				'bazz_invalid_api_key',
+				__( 'Invalid API key. The previous key was kept.', 'bazz-callback-widget' ),
+				'error'
+			);
+		}
+	}
+
+	return array(
+		'api_key'       => $saved_key,
+		'send_telegram' => $send,
+	);
+}
+
+function bazz_menu_page() {
+	$is_telegram_tab = isset( $_GET['tab'] ) && 'telegram' === $_GET['tab'];
+	$general_url     = admin_url( 'options-general.php?page=bazz_menu' );
+	$telegram_url    = add_query_arg( 'tab', 'telegram', $general_url );
+	$telegram_status = bazz_get_telegram_status();
+	$telegram_label  = bazz_get_telegram_status_label( $telegram_status );
+	$telegram_dot    = 'connected' === $telegram_status ? 'connected' : ( 'pending' === $telegram_status ? 'pending' : 'not-connected' );
+	?>
     <h2><?php _e( 'Hi there! This is settings of the', 'bazz-callback-widget' ); ?> Bazz CallBack Widget</h2>
     <p><?php _e( 'Change the parameters to the your discretion.', 'bazz-callback-widget' ); ?><br></p>
+    <?php settings_errors(); ?>
+    <nav class="nav-tab-wrapper">
+        <a href="<?php echo esc_url( $general_url ); ?>" class="nav-tab<?php echo $is_telegram_tab ? '' : ' nav-tab-active'; ?>"><?php esc_html_e( 'General', 'bazz-callback-widget' ); ?></a>
+        <a href="<?php echo esc_url( $telegram_url ); ?>" class="nav-tab<?php echo $is_telegram_tab ? ' nav-tab-active' : ''; ?>" title="<?php echo esc_attr( $telegram_label ); ?>"><?php esc_html_e( 'Telegram', 'bazz-callback-widget' ); ?><span class="bazz-telegram-tab-status bazz-telegram-tab-status--<?php echo esc_attr( $telegram_dot ); ?>" aria-hidden="true"></span> <span class="screen-reader-text"><?php echo esc_html( $telegram_label ); ?></span></a>
+    </nav>
+    <?php if ( $is_telegram_tab ) {
+		bazz_menu_page_telegram();
+		return;
+	} ?>
     <form method="post" action="options.php" id="bazz-settings-form">
 		<?php settings_fields( 'bazz_settings_group' ); ?>
 		<?php $bazz_options = get_option( 'bazz_options' ); ?>
@@ -386,49 +457,6 @@ function bazz_menu_page() { ?>
                                                                                                   name="bazz_options[email]"
                                                                                                   value="<?php echo esc_attr( $bazz_options['email'] ); ?>"/></label>
         </div>
-        <div class="option-telegram">
-            <label for="bazz_options[send_telegram]">
-                <?php
-                _e( 'To send the message to Telegram messenger', 'bazz-callback-widget' ); ?>
-                <input type="checkbox" name="bazz_options[send_telegram]" id="bazz_options[send_telegram]" value="1" <?php if ( isset( $bazz_options['send_telegram'] ) && $bazz_options['send_telegram'] == 1 ) {
-                    echo( 'checked' );
-                } ?>
-            </label>
-            <div class="telegram_details">
-                <?php
-                $bazz_telegram_status      = bazz_get_telegram_status();
-                $bazz_telegram_connect_url = 'pending' === $bazz_telegram_status ? bazz_get_stored_connect_url() : '';
-                ?>
-                <p class="bazz-telegram-status" id="bazz-telegram-status">
-                    <?php
-                    if ( 'connected' === $bazz_telegram_status ) {
-                        echo '✅ Connected';
-                    } elseif ( 'pending' === $bazz_telegram_status ) {
-                        echo 'Waiting for confirmation…';
-                    }
-                    ?>
-                </p>
-                <p id="bazz-telegram-link-wrap"<?php echo empty( $bazz_telegram_connect_url ) ? ' style="display:none;"' : ''; ?>>
-                    <a id="bazz-telegram-link" href="<?php echo esc_url( $bazz_telegram_connect_url ? $bazz_telegram_connect_url : '#' ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $bazz_telegram_connect_url ); ?></a>
-                </p>
-                <button type="button" class="button" id="bazz-connect-telegram">Connect Telegram</button>
-                <p class="description">The button sends a request to the bot and shows a link to connect the site. The API key will be saved in the plugin automatically after confirmation.</p>
-            </div>
-        </div>
-        <script>
-            jQuery(document).ready(function($) {
-                var $checkbox = $('input[name="bazz_options[send_telegram]"]');
-                var $details = $('.telegram_details');
-
-                // Show or hide the Telegram details depending on the checkbox state.
-                function toggleDetails() {
-                    $details.toggle($checkbox.is(':checked'));
-                }
-
-                toggleDetails(); // Apply the current state.
-                $checkbox.on('change', toggleDetails);
-            });
-        </script>
         <div class="option-work-time">
             <input type="text" id="work-time-start" name="bazz_options[work_time_start]"
                    value="<?php echo esc_attr( $bazz_options['work_time_start'] ); ?>"/>
@@ -524,12 +552,67 @@ function bazz_menu_page() { ?>
     </form>
 <?php }
 
+function bazz_menu_page_telegram() {
+	$telegram_options = bazz_get_telegram_options();
+	$telegram_status  = bazz_get_telegram_status();
+	$connect_url      = 'pending' === $telegram_status ? bazz_get_stored_connect_url() : '';
+	$key_hint         = bazz_get_telegram_key_hint();
+	$is_connected     = 'connected' === $telegram_status;
+	$is_pending       = 'pending' === $telegram_status;
+	$status_class     = $is_connected ? 'bazz-telegram-status--connected' : ( $is_pending ? 'bazz-telegram-status--pending' : 'bazz-telegram-status--not-connected' );
+	?>
+    <form method="post" action="options.php" id="bazz-telegram-form">
+		<?php settings_fields( 'bazz_telegram_group' ); ?>
+        <p class="bazz-telegram-status <?php echo esc_attr( $status_class ); ?>" id="bazz-telegram-status">
+			<?php echo esc_html( bazz_get_telegram_status_label( $telegram_status ) ); ?>
+        </p>
+        <p class="bazz-telegram-message" id="bazz-telegram-message" role="status" aria-live="polite"></p>
+        <p id="bazz-telegram-link-wrap"<?php echo empty( $connect_url ) ? ' style="display:none;"' : ''; ?>>
+            <a id="bazz-telegram-link" class="button button-primary" href="<?php echo esc_url( $connect_url ? $connect_url : '#' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open Telegram', 'bazz-callback-widget' ); ?></a>
+        </p>
+		<?php if ( ! $is_connected ) : ?>
+            <button type="button" class="button<?php echo $is_pending ? '' : ' button-primary'; ?>" id="bazz-connect-telegram"><?php echo $is_pending ? esc_html__( 'Restart connection', 'bazz-callback-widget' ) : esc_html__( 'Connect Telegram', 'bazz-callback-widget' ); ?></button>
+            <p class="description"><?php esc_html_e( 'Connects the site through the Telegram bot. The API key is saved automatically after confirmation.', 'bazz-callback-widget' ); ?></p>
+		<?php endif; ?>
+
+        <p>
+            <label for="bazz-telegram-send">
+                <input type="hidden" name="bazz_telegram_options[send_telegram_initial]" value="<?php echo esc_attr( $telegram_options['send_telegram'] ); ?>" />
+                <input type="checkbox" name="bazz_telegram_options[send_telegram]" id="bazz-telegram-send" value="1" <?php checked( '1', $telegram_options['send_telegram'] ); ?> />
+				<?php esc_html_e( 'Send callback requests to Telegram', 'bazz-callback-widget' ); ?>
+            </label>
+        </p>
+
+        <details class="bazz-telegram-manual">
+            <summary><?php esc_html_e( 'Enter API key manually', 'bazz-callback-widget' ); ?></summary>
+            <p>
+                <label for="bazz-telegram-key"><?php esc_html_e( 'API key', 'bazz-callback-widget' ); ?></label>
+                <input type="password" name="bazz_telegram_options[api_key]" id="bazz-telegram-key" value="" class="regular-text" autocomplete="off" placeholder="<?php echo esc_attr( $key_hint ); ?>" />
+            </p>
+            <p class="description"><?php esc_html_e( 'Leave this field empty to keep the current key.', 'bazz-callback-widget' ); ?></p>
+        </details>
+
+		<?php if ( $is_connected ) : ?>
+        <details class="bazz-telegram-manage">
+            <summary><?php esc_html_e( 'Manage connection', 'bazz-callback-widget' ); ?></summary>
+            <p class="description"><?php esc_html_e( 'Disconnecting removes the stored API key from this site. Telegram notifications will stop until you connect again.', 'bazz-callback-widget' ); ?></p>
+            <button type="button" class="button" id="bazz-disconnect-telegram"><?php esc_html_e( 'Disconnect Telegram', 'bazz-callback-widget' ); ?></button>
+        </details>
+		<?php endif; ?>
+
+        <p class="submit">
+            <input type="submit" class="button<?php echo $is_connected ? ' button-primary' : ''; ?>" value="<?php esc_attr_e( 'Save', 'bazz-callback-widget' ); ?>" />
+        </p>
+    </form>
+	<?php
+}
+
 add_action('bazz_pre_send_email', 'bazz_send_telegram_lead');
 
 function bazz_send_telegram_lead() {
-    $bazz_options = get_option( 'bazz_options' );
-    $send_telegram = $bazz_options['send_telegram'] ?? '';
-    $api_key = $bazz_options['api_key'] ?? '';
+    $telegram_options = bazz_get_telegram_options();
+    $send_telegram    = $telegram_options['send_telegram'];
+    $api_key          = $telegram_options['api_key'];
     $site_id = bazz_get_site_id();
     $api_url = apply_filters('bazz_lead_center_api_url', BAZZ_LEAD_CENTER_API_URL);
 
@@ -596,8 +679,40 @@ function bazz_generate_legacy_site_id() {
     return substr( $siteHash, 0, 16 );
 }
 
+/**
+ * Telegram settings are stored separately from the widget settings so the
+ * settings form and the bot REST endpoint never overwrite each other's fields.
+ */
+function bazz_get_telegram_options() {
+    $options = get_option( 'bazz_telegram_options', false );
+
+    if ( ! is_array( $options ) ) {
+        // Fallback for installations that still keep these values in bazz_options.
+        $legacy  = get_option( 'bazz_options', array() );
+        $options = array(
+            'api_key'       => is_array( $legacy ) && isset( $legacy['api_key'] ) ? $legacy['api_key'] : '',
+            'send_telegram' => is_array( $legacy ) && ! empty( $legacy['send_telegram'] ) ? '1' : '',
+        );
+    }
+
+    return array(
+        'api_key'       => isset( $options['api_key'] ) ? (string) $options['api_key'] : '',
+        'send_telegram' => ! empty( $options['send_telegram'] ) ? '1' : '',
+    );
+}
+
+function bazz_get_telegram_key_hint() {
+    $options = bazz_get_telegram_options();
+
+    return '' === $options['api_key'] ? '' : '••••' . substr( $options['api_key'], -4 );
+}
+
+function bazz_is_valid_api_key( $api_key ) {
+    return is_string( $api_key ) && 1 === preg_match( '/^[A-Za-z0-9._-]{16,128}$/', $api_key );
+}
+
 function bazz_get_telegram_status() {
-    $options = get_option( 'bazz_options', array() );
+    $options = bazz_get_telegram_options();
 
     if ( 'pending' === get_option( 'bazz_telegram_status' ) ) {
         return 'pending';
@@ -608,6 +723,18 @@ function bazz_get_telegram_status() {
     }
 
     return 'not_connected';
+}
+
+function bazz_get_telegram_status_label( $status ) {
+    if ( 'connected' === $status ) {
+        return __( 'Connected', 'bazz-callback-widget' );
+    }
+
+    if ( 'pending' === $status ) {
+        return __( 'Waiting for confirmation…', 'bazz-callback-widget' );
+    }
+
+    return __( 'Not connected', 'bazz-callback-widget' );
 }
 
 function bazz_is_telegram_connected() {
@@ -721,7 +848,7 @@ function bazz_rest_save_key( $request ) {
 
     $api_key = trim( sanitize_text_field( $api_key ) );
 
-    if ( ! preg_match( '/^[A-Za-z0-9._-]{16,128}$/', $api_key ) ) {
+    if ( ! bazz_is_valid_api_key( $api_key ) ) {
         return new WP_Error(
             'bazz_invalid_api_key',
             __( 'Invalid API key.', 'bazz-callback-widget' ),
@@ -729,14 +856,11 @@ function bazz_rest_save_key( $request ) {
         );
     }
 
-    $options = get_option( 'bazz_options', array() );
-    if ( ! is_array( $options ) ) {
-        $options = array();
-    }
+    $options = bazz_get_telegram_options();
 
     $options['api_key']       = $api_key;
     $options['send_telegram'] = '1';
-    update_option( 'bazz_options', $options );
+    update_option( 'bazz_telegram_options', $options, false );
 
     update_option( 'bazz_telegram_status', 'connected', false );
     update_option( 'bazz_telegram_connected_at', time(), false );
@@ -761,7 +885,11 @@ function bazz_ajax_connect_telegram() {
         ! check_ajax_referer( 'bazz_connect_telegram', 'nonce', false ) ||
         ! current_user_can( 'manage_options' )
     ) {
-        wp_send_json_error( array( 'message' => 'Invalid request. Please reload the page.' ), 403 );
+        wp_send_json_error( array( 'message' => __( 'Invalid request. Please reload the page.', 'bazz-callback-widget' ) ), 403 );
+    }
+
+    if ( bazz_is_telegram_connected() ) {
+        wp_send_json_error( array( 'message' => __( 'Telegram is already connected. Disconnect it first to connect again.', 'bazz-callback-widget' ) ) );
     }
 
     try {
@@ -819,8 +947,8 @@ function bazz_ajax_connect_telegram() {
     }
 
     if ( '' !== $error_message ) {
-        $options = get_option( 'bazz_options', array() );
-        if ( is_array( $options ) && ! empty( $options['api_key'] ) ) {
+        $options = bazz_get_telegram_options();
+        if ( ! empty( $options['api_key'] ) ) {
             update_option( 'bazz_telegram_status', 'connected', false );
         } else {
             delete_option( 'bazz_telegram_status' );
@@ -831,7 +959,7 @@ function bazz_ajax_connect_telegram() {
         delete_option( 'bazz_telegram_connect_url' );
 
         wp_send_json_error(
-            array( 'message' => 'Failed to register the site in the bot: ' . $error_message )
+            array( 'message' => sprintf( __( 'Failed to register the site in the bot: %s', 'bazz-callback-widget' ), $error_message ) )
         );
     }
 
@@ -852,6 +980,40 @@ function bazz_ajax_connect_telegram() {
 }
 
 /**
+ * Admin AJAX endpoint: removes the stored Telegram connection.
+ */
+add_action( 'wp_ajax_bazz_disconnect_telegram', 'bazz_ajax_disconnect_telegram' );
+function bazz_ajax_disconnect_telegram() {
+    if (
+        ! check_ajax_referer( 'bazz_connect_telegram', 'nonce', false ) ||
+        ! current_user_can( 'manage_options' )
+    ) {
+        wp_send_json_error( array( 'message' => __( 'Invalid request. Please reload the page.', 'bazz-callback-widget' ) ), 403 );
+    }
+
+    $options                  = bazz_get_telegram_options();
+    $options['api_key']       = '';
+    $options['send_telegram'] = '';
+    update_option( 'bazz_telegram_options', $options, false );
+
+    // Clear legacy copies too, so the old key cannot reappear via the fallback.
+    $legacy = get_option( 'bazz_options', array() );
+    if ( is_array( $legacy ) ) {
+        $legacy['api_key']       = '';
+        $legacy['send_telegram'] = '';
+        update_option( 'bazz_options', $legacy );
+    }
+
+    delete_option( 'bazz_telegram_status' );
+    delete_option( 'bazz_telegram_connect_url' );
+    delete_option( 'bazz_telegram_connected_at' );
+    delete_option( 'bazz_registration_token' );
+    delete_option( 'bazz_registration_token_created' );
+
+    wp_send_json_success( array( 'status' => 'not_connected' ) );
+}
+
+/**
  * Admin AJAX endpoint used by the settings page to poll the connection status.
  */
 add_action( 'wp_ajax_bazz_telegram_status', 'bazz_ajax_telegram_status' );
@@ -860,7 +1022,7 @@ function bazz_ajax_telegram_status() {
         ! check_ajax_referer( 'bazz_connect_telegram', 'nonce', false ) ||
         ! current_user_can( 'manage_options' )
     ) {
-        wp_send_json_error( array( 'message' => 'Invalid request. Please reload the page.' ), 403 );
+        wp_send_json_error( array( 'message' => __( 'Invalid request. Please reload the page.', 'bazz-callback-widget' ) ), 403 );
     }
 
     $status = bazz_get_telegram_status();
