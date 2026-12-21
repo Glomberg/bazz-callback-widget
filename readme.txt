@@ -8,7 +8,7 @@ Stable tag: 4.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Free floating callback request widget for WordPress. Capture phone leads by email or send them straight to Telegram — lead to Telegram in a couple of clicks.
+Free floating callback request widget for WordPress. Capture phone leads by email or send them straight to Telegram in a couple of clicks.
 
 == Description ==
 
