@@ -447,108 +447,121 @@ function bazz_menu_page() {
     <form method="post" action="options.php" id="bazz-settings-form">
 		<?php settings_fields( 'bazz_settings_group' ); ?>
 		<?php $bazz_options = get_option( 'bazz_options' ); ?>
-        <div class="option-color-scheme">
-            <label for=""><?php _e( 'Color scheme:', 'bazz-callback-widget' ); ?><input type="color"
-                                                                                        name="bazz_options[color_scheme]"
-                                                                                        value="<?php echo esc_attr( $bazz_options['color_scheme'] ); ?>"/></label>
-        </div>
-        <div class="option-email">
-            <label for=""><?php _e( 'To send the message to:', 'bazz-callback-widget' ); ?><input type="email"
-                                                                                                  name="bazz_options[email]"
-                                                                                                  value="<?php echo esc_attr( $bazz_options['email'] ); ?>"/></label>
-        </div>
-        <div class="option-work-time">
-            <input type="text" id="work-time-start" name="bazz_options[work_time_start]"
-                   value="<?php echo esc_attr( $bazz_options['work_time_start'] ); ?>"/>
-            <input type="text" id="work-time-end" name="bazz_options[work_time_end]"
-                   value="<?php echo esc_attr( $bazz_options['work_time_end'] ); ?>"/>
-            <label><?php _e( 'Specify working time:', 'bazz-callback-widget' ); ?></label>
-            <div></div>
+        <table class="form-table" role="presentation">
+            <tbody>
+                <tr class="option-color-scheme">
+                    <th scope="row"><label for="bazz-color-scheme"><?php _e( 'Color scheme:', 'bazz-callback-widget' ); ?></label></th>
+                    <td><input type="color" id="bazz-color-scheme" name="bazz_options[color_scheme]"
+                               value="<?php echo esc_attr( $bazz_options['color_scheme'] ); ?>"/></td>
+                </tr>
+                <tr class="option-email">
+                    <th scope="row"><label for="bazz-email"><?php _e( 'To send the message to:', 'bazz-callback-widget' ); ?></label></th>
+                    <td><input type="email" id="bazz-email" name="bazz_options[email]"
+                               value="<?php echo esc_attr( $bazz_options['email'] ); ?>"/></td>
+                </tr>
+                <tr class="option-work-time">
+                    <th scope="row"><label for="work-time-start"><?php _e( 'Specify working time:', 'bazz-callback-widget' ); ?></label></th>
+                    <td>
+                        <input type="text" id="work-time-start" name="bazz_options[work_time_start]"
+                               value="<?php echo esc_attr( $bazz_options['work_time_start'] ); ?>"/>
+                        <input type="text" id="work-time-end" name="bazz_options[work_time_end]"
+                               value="<?php echo esc_attr( $bazz_options['work_time_end'] ); ?>"/>
+                        <div class="bazz-work-time-slider"></div>
 
-            <script>
-                jQuery(document).ready(function () {
-					var isRTL = false;
-					if ( jQuery('html').attr('dir') == 'rtl' ) {
-						isRTL = true;
-					}
-                    var min_value = parseInt(jQuery("#work-time-start").val());
-                    var max_value = parseInt(jQuery("#work-time-end").val());
-                    jQuery(".option-work-time > div").slider({
-                        isRTL: isRTL,
-						min: 0,
-                        max: 24,
-                        values: [min_value, max_value],
-                        range: true,
-                        slide: function (event, ui) {
-                            jQuery(".option-work-time label > strong:eq(0)").text(ui.values[0]);
-                            jQuery(".option-work-time label > strong:eq(1)").text(ui.values[1]);
-                            jQuery("#work-time-start").val(ui.values[0]);
-                            jQuery("#work-time-end").val(ui.values[1]);
-                        }
-                    });
-                });
-            </script>
+                        <script>
+                            jQuery(document).ready(function () {
+								var isRTL = false;
+								if ( jQuery('html').attr('dir') == 'rtl' ) {
+									isRTL = true;
+								}
+                                var min_value = parseInt(jQuery("#work-time-start").val());
+                                var max_value = parseInt(jQuery("#work-time-end").val());
+                                jQuery(".option-work-time .bazz-work-time-slider").slider({
+                                    isRTL: isRTL,
+									min: 0,
+                                    max: 24,
+                                    values: [min_value, max_value],
+                                    range: true,
+                                    slide: function (event, ui) {
+                                        jQuery(".option-work-time label > strong:eq(0)").text(ui.values[0]);
+                                        jQuery(".option-work-time label > strong:eq(1)").text(ui.values[1]);
+                                        jQuery("#work-time-start").val(ui.values[0]);
+                                        jQuery("#work-time-end").val(ui.values[1]);
+                                    }
+                                });
+                            });
+                        </script>
 
-            <label>
-				<?php $from_time = '<strong>' . esc_attr( $bazz_options['work_time_start'] ) . '</strong>'; ?>
-				<?php $to_time   = '<strong>' . esc_attr( $bazz_options['work_time_end'] ) . '</strong>'; ?>
-				<?php echo( sprintf( esc_html__( 'The working day with %s h to %s h', 'bazz-callback-widget' ), $from_time, $to_time ) ); ?>
-			</label>
-			<br>
-            <em>
-				<?php _e( '*The time zone is using WordPress settings.', 'bazz-callback-widget' ); ?>
-				<?php echo ( sprintf( esc_html__( 'For now is %s', 'bazz-callback-widget' ), current_time( 'H:i', 0 ) ) ); ?>
-			</em>
-        </div>
-        <div class="option-timer">
-            <label for=""><?php _e( 'The countdown will be started on', 'bazz-callback-widget' ); ?> <input type="text"
-                                                                                                            name="bazz_options[time]"
-                                                                                                            value="<?php echo esc_attr( $bazz_options['time'] ); ?>"/> <?php _e( 'seconds.', 'bazz-callback-widget' ); ?>
-            </label>
-            <em><?php _e( 'Set 0 and countdown functionality will be disabled', 'bazz-callback-widget' ); ?></em>
-        </div>
-        <div class="option-text3">
-            <label for=""><?php _e( 'The text after sending in working hours (afternoon):', 'bazz-callback-widget' ); ?></label>
-            <textarea name="bazz_options[day_text]"><?php echo( $bazz_options['day_text'] ); ?></textarea>
-        </div>
-        <div class="option-text4">
-            <label for=""><?php _e( 'The text after sending in NOT working hours (night):', 'bazz-callback-widget' ); ?></label>
-            <textarea name="bazz_options[night_text]"><?php echo( $bazz_options['night_text'] ); ?></textarea>
-        </div>
-		<?php if ( get_locale() == 'ru_RU' ) :?>
-        <div class="option-in-russia">
-            <label for=""><?php _e( 'Your clients are from Russia?', 'bazz-callback-widget' ); ?></label>
-            <select name="bazz_options[in_russia]" id="">
-                <option value="1" <?php if ( $bazz_options['in_russia'] == 1 ) {
-					echo( 'selected' );
-				} ?>><?php _e( 'Yes', 'bazz-callback-widget' ); ?></option>
-                <option value="0" <?php if ( $bazz_options['in_russia'] == 0 ) {
-					echo( 'selected' );
-				} ?>><?php _e( 'No', 'bazz-callback-widget' ); ?></option>
-            </select>
-        </div>
-		<?php else : ?>
-            <input type="hidden" name="bazz_options[in_russia]" value="0" />
-		<?php endif; ?>
-        <div class="option-bottom">
-            <label for=""><?php _e( 'Distance from the window bottom', 'bazz-callback-widget' ); ?>
-                <input type="text" name="bazz_options[bottom]"
-                       value="<?php echo esc_attr( $bazz_options['bottom'] ); ?>"/> px.</label>
-        </div>
-        <div class="option-left-right">
-            <label for=""><?php _e( 'Show on the left/right side', 'bazz-callback-widget' ); ?>
-                <select name="bazz_options[left_right]" id="">
-                    <option value="left" <?php if ( $bazz_options['left_right'] == 'left' ) {
-						echo( 'selected' );
-					} ?>><?php _e( 'Left', 'bazz-callback-widget' ); ?></option>
-                    <option value="right" <?php if ( $bazz_options['left_right'] == 'right' ) {
-						echo( 'selected' );
-					} ?>><?php _e( 'Right', 'bazz-callback-widget' ); ?></option>
-                </select>
-        </div>
-        <div>
-            <input type="submit" value="<?php _e( 'Save', 'bazz-callback-widget' ); ?>"/>
-        </div>
+                        <label>
+							<?php $from_time = '<strong>' . esc_attr( $bazz_options['work_time_start'] ) . '</strong>'; ?>
+							<?php $to_time   = '<strong>' . esc_attr( $bazz_options['work_time_end'] ) . '</strong>'; ?>
+							<?php echo( sprintf( esc_html__( 'The working day with %s h to %s h', 'bazz-callback-widget' ), $from_time, $to_time ) ); ?>
+						</label>
+						<br>
+                        <em>
+							<?php _e( '*The time zone is using WordPress settings.', 'bazz-callback-widget' ); ?>
+							<?php echo ( sprintf( esc_html__( 'For now is %s', 'bazz-callback-widget' ), current_time( 'H:i', 0 ) ) ); ?>
+						</em>
+                    </td>
+                </tr>
+                <tr class="option-timer">
+                    <th scope="row"><label for="bazz-time"><?php _e( 'The countdown will be started on', 'bazz-callback-widget' ); ?></label></th>
+                    <td>
+                        <input type="text" id="bazz-time" name="bazz_options[time]"
+                               value="<?php echo esc_attr( $bazz_options['time'] ); ?>"/> <?php _e( 'seconds.', 'bazz-callback-widget' ); ?>
+                        <p class="description"><?php _e( 'Set 0 and countdown functionality will be disabled', 'bazz-callback-widget' ); ?></p>
+                    </td>
+                </tr>
+                <tr class="option-text3">
+                    <th scope="row"><label for="bazz-day-text"><?php _e( 'The text after sending in working hours (afternoon):', 'bazz-callback-widget' ); ?></label></th>
+                    <td><textarea id="bazz-day-text" name="bazz_options[day_text]"><?php echo( $bazz_options['day_text'] ); ?></textarea></td>
+                </tr>
+                <tr class="option-text4">
+                    <th scope="row"><label for="bazz-night-text"><?php _e( 'The text after sending in NOT working hours (night):', 'bazz-callback-widget' ); ?></label></th>
+                    <td><textarea id="bazz-night-text" name="bazz_options[night_text]"><?php echo( $bazz_options['night_text'] ); ?></textarea></td>
+                </tr>
+				<?php if ( get_locale() == 'ru_RU' ) :?>
+                <tr class="option-in-russia">
+                    <th scope="row"><label for="bazz-in-russia"><?php _e( 'Your clients are from Russia?', 'bazz-callback-widget' ); ?></label></th>
+                    <td>
+                        <select name="bazz_options[in_russia]" id="bazz-in-russia">
+                            <option value="1" <?php if ( $bazz_options['in_russia'] == 1 ) {
+								echo( 'selected' );
+							} ?>><?php _e( 'Yes', 'bazz-callback-widget' ); ?></option>
+                            <option value="0" <?php if ( $bazz_options['in_russia'] == 0 ) {
+								echo( 'selected' );
+							} ?>><?php _e( 'No', 'bazz-callback-widget' ); ?></option>
+                        </select>
+                    </td>
+                </tr>
+				<?php else : ?>
+                <tr class="option-in-russia" style="display:none;">
+                    <td colspan="2"><input type="hidden" name="bazz_options[in_russia]" value="0" /></td>
+                </tr>
+				<?php endif; ?>
+                <tr class="option-bottom">
+                    <th scope="row"><label for="bazz-bottom"><?php _e( 'Distance from the window bottom', 'bazz-callback-widget' ); ?></label></th>
+                    <td><input type="text" id="bazz-bottom" name="bazz_options[bottom]"
+                               value="<?php echo esc_attr( $bazz_options['bottom'] ); ?>"/> px.</td>
+                </tr>
+                <tr class="option-left-right">
+                    <th scope="row"><label for="bazz-left-right"><?php _e( 'Show on the left/right side', 'bazz-callback-widget' ); ?></label></th>
+                    <td>
+                        <select name="bazz_options[left_right]" id="bazz-left-right">
+                            <option value="left" <?php if ( $bazz_options['left_right'] == 'left' ) {
+								echo( 'selected' );
+							} ?>><?php _e( 'Left', 'bazz-callback-widget' ); ?></option>
+                            <option value="right" <?php if ( $bazz_options['left_right'] == 'right' ) {
+								echo( 'selected' );
+							} ?>><?php _e( 'Right', 'bazz-callback-widget' ); ?></option>
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="submit">
+            <input type="submit" class="button button-primary" value="<?php _e( 'Save', 'bazz-callback-widget' ); ?>"/>
+        </p>
     </form>
 <?php }
 

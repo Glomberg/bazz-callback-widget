@@ -1,40 +1,34 @@
 #bazz-settings-form {
 	
 }
-	#bazz-settings-form > div {
-		margin-bottom: 20px;
-	}
-	#bazz-settings-form > div label {
-		display: block;
-		width: 30%;
-	}
-	#bazz-settings-form > div.option-work-time label {
+	#bazz-settings-form .option-work-time label {
 		display: inline;
 		vertical-align: center;
 	}
-	#bazz-settings-form > div.option-timer input, 
-	#bazz-settings-form > div.option-bottom input {
+	#bazz-settings-form .option-timer input, 
+	#bazz-settings-form .option-bottom input {
 		width: 40px;
 		display: inline-block;
 	}
-	#bazz-settings-form > div.option-text3 textarea,
-	#bazz-settings-form > div.option-text4 textarea {
-		width: 40%;
-		height: 60px;
-		resize: none;
+	#bazz-settings-form .option-text3 textarea,
+	#bazz-settings-form .option-text4 textarea {
+		width: 100%;
+		max-width: 780px;
+		height: 120px;
+		resize: vertical;
 	}
 	
-	#bazz-settings-form .option-work-time > input {
+	#bazz-settings-form .option-work-time td > input {
 		display: none;
 	}
-	#bazz-settings-form .option-work-time > label {
+	#bazz-settings-form .option-work-time td > label {
 		cursor: auto;
 	}
-	#bazz-settings-form .option-work-time > label strong {
+	#bazz-settings-form .option-work-time td > label strong {
 		font-size: 20px;
 	}
-	#bazz-settings-form .option-work-time > div {
-		width: 40%;
+	#bazz-settings-form .option-work-time .bazz-work-time-slider {
+		width: 25%;
 	}
 	/* Slider container */
 	#bazz-settings-form .ui-slider {
