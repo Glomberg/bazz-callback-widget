@@ -162,6 +162,7 @@ Email notifications are sent through your WordPress site's mail configuration. T
 * Fix. Disconnecting Telegram clears stored keys, tokens, and connection data.
 * Fix. API key format is validated before saving; the previous key is kept when validation fails.
 * Fix. Plugin version constant now matches the plugin header.
+* Fix. Requests no longer fail with an "Email sending error." when no recipient email is configured. Email is skipped when empty, Telegram-only setups report success, and installs with no delivery destination show a clear translated message instead of attempting to send mail.
 
 = 4.1 - Dec 04, 2026 =
 * Fix. Some typo fixed.

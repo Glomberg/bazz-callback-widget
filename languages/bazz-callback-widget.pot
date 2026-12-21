@@ -79,6 +79,14 @@ msgstr ""
 msgid "From page"
 msgstr ""
 
+#: bazz-callback-widget.php:221
+msgid "No destination is configured for requests."
+msgstr ""
+
+#: bazz-callback-widget.php:223
+msgid "Failed to send the request. Please try again."
+msgstr ""
+
 #: bazz-callback-widget.php:284
 msgid "CALL ME"
 msgstr ""

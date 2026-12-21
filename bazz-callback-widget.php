@@ -195,7 +195,9 @@ function bazz_widget_send() {
 	$blog_url         = get_home_url();
 	$admin_email      = get_option( 'admin_email' );
 	$bazz_options_arr = get_option( 'bazz_options' );
-	$email            = $bazz_options_arr['email'];
+	$email            = isset( $bazz_options_arr['email'] ) ? trim( (string) $bazz_options_arr['email'] ) : '';
+	$has_email        = '' !== $email && is_email( $email );
+	$has_telegram     = bazz_is_telegram_delivery_enabled();
 	$current_time     = current_time( 'G' );
 	$work_time_start  = $bazz_options_arr['work_time_start'];
 	$work_time_end    = $bazz_options_arr['work_time_end'];
@@ -203,19 +205,22 @@ function bazz_widget_send() {
 	if ( $work_time_start > $current_time || $current_time >= $work_time_end ) {
 		$text = $bazz_options_arr['night_text'];
 	}
-	$to      = $email;
 	$headers = "Content-type: text/plain; charset=utf-8\r\n";
 	$subject = "$blog_url " . __( '[FROM BAZZ WIDGET]', 'bazz-callback-widget' );
 	$message = __( 'Phone', 'bazz-callback-widget' ) . " - $phone\n" .
 	           __( 'Name', 'bazz-callback-widget' ) . " - $name\n" .
                __( 'From page', 'bazz-callback-widget' ) . " - " . $blog_url . $callback_page;
     do_action('bazz_pre_send_email', $phone, $name, $blog_url . $callback_page);
-	$send    = wp_mail( $to, $subject, $message, $headers );
-	if ( $send ) {
+	// Only call wp_mail() when there is a valid recipient. An empty address makes
+	// PHPMailer fail and produces log noise for a misconfiguration, not a real error.
+	$send    = $has_email ? wp_mail( $email, $subject, $message, $headers ) : false;
+	if ( $send || $has_telegram ) {
 		wp_send_json_success( '<div style="color: #FFFFFF; font-size: 18px; line-height: 1.2; padding-top: 13px;">' . $text . '</div>' );
-	} else {
-		wp_send_json_error( '<div style="color: #FFFFFF; font-size: 18px; line-height: 1.2; padding-top: 13px;">Email sending error.</div>' );
 	}
+	if ( ! $has_email ) {
+		wp_send_json_error( '<div style="color: #FFFFFF; font-size: 18px; line-height: 1.2; padding-top: 13px;">' . esc_html__( 'No destination is configured for requests.', 'bazz-callback-widget' ) . '</div>' );
+	}
+	wp_send_json_error( '<div style="color: #FFFFFF; font-size: 18px; line-height: 1.2; padding-top: 13px;">' . esc_html__( 'Failed to send the request. Please try again.', 'bazz-callback-widget' ) . '</div>' );
 }
 //Change the name in the header FROM
 add_filter( 'wp_mail_from_name', 'bazz_wp_mail_from_name' );
@@ -720,6 +725,15 @@ function bazz_get_telegram_options() {
         'api_key'       => isset( $options['api_key'] ) ? (string) $options['api_key'] : '',
         'send_telegram' => ! empty( $options['send_telegram'] ) ? '1' : '',
     );
+}
+
+/**
+ * Whether Telegram is configured as a delivery channel for leads.
+ */
+function bazz_is_telegram_delivery_enabled() {
+    $options = bazz_get_telegram_options();
+
+    return ! empty( $options['send_telegram'] ) && '' !== $options['api_key'];
 }
 
 function bazz_get_telegram_key_hint() {
