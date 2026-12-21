@@ -1,0 +1,66 @@
+# .distignore for WP-CLI:
+# php c:\wp-cli.phar dist-archive . --force
+#
+# Uses .gitignore syntax; patterns are relative to the plugin root.
+# Keep in the archive: main PHP file, readme.txt, screenshot-*,
+# css/, js/, images/, and languages/.
+
+# Exclude the ignore rules themselves
+/.distignore
+
+# Git, CI, and IDE metadata
+/.git
+/.github
+/.gitlab-ci.yml
+/.circleci
+/.travis.yml
+/.gitignore
+/.gitattributes
+/.gitmodules
+/.editorconfig
+/.idea
+/.vscode
+/.fleet
+/.wordpress-org
+.DS_Store
+Thumbs.db
+
+# Local secrets and junk files
+/.env
+/.env.*
+*.log
+*.bak
+*.orig
+*.rej
+*.swp
+*~
+
+# Dependencies and tooling files
+# This plugin has no runtime Composer dependencies, so vendor is not shipped.
+/node_modules
+/vendor
+/composer.json
+/composer.lock
+/composer.phar
+/package.json
+/package-lock.json
+/pnpm-lock.yaml
+/yarn.lock
+
+# Tests and static-analysis configs
+/tests
+/phpunit.xml
+/phpunit.xml.dist
+/phpcs.xml
+/phpcs.xml.dist
+/phpstan.neon
+/phpstan.neon.dist
+/psalm.xml
+/psalm.xml.dist
+/.phpunit.result.cache
+/.php-cs-fixer.cache
+/.eslintcache
+
+# Archives accidentally created inside the plugin directory
+*.zip
+*.tar.gz
