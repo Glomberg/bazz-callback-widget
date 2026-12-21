@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Bazz CallBack Widget\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-03-19 08:55+0000\n"
-"PO-Revision-Date: 2020-03-19 08:59+0000\n"
+"POT-Creation-Date: 2026-12-21 18:54+0300\n"
+"PO-Revision-Date: 2026-12-21 18:54+0300\n"
 "Last-Translator: admin <bazz@bk.ru>\n"
 "Language-Team: Persian\n"
 "Language: fa_IR\n"
@@ -14,160 +14,329 @@ msgstr ""
 "X-Generator: Loco https://localise.biz/\n"
 "X-Loco-Version: 2.3.1; wp-5.3.2"
 
-#: bazz-callback-widget.php:48
+#: bazz-callback-widget.php:56
 msgid ""
 "The loading is extremely high, we will call you back in the near future. "
 "Thanks!"
-msgstr "بارگیری بسیار زیاد است، ما در نزدیکترین زمان به شما پاسخ خواهیم داد"
+msgstr ""
+"بارگیری بسیار زیاد است، ما در نزدیکترین "
+"زمان به شما پاسخ خواهیم داد"
 
-#: bazz-callback-widget.php:49
-msgid ""
-"Unfortunately, we don't work for now. We will call you back tomorrow! Thanks!"
-msgstr "متاسفانه زمان كار ما به اتمام رسيده است,فردا با شما تماس خواهيم گرفت"
+#: bazz-callback-widget.php:57
+msgid "Unfortunately, we don't work for now. We will call you back tomorrow! Thanks!"
+msgstr ""
+"متاسفانه زمان كار ما به اتمام رسيده "
+"است,فردا با شما تماس خواهيم گرفت"
 
-#: bazz-callback-widget.php:153
+#: bazz-callback-widget.php:168
+msgid "Could not wait for confirmation. Reload the page or try again."
+msgstr ""
+"امکان انتظار برای تأیید وجود نداشت. صفحه "
+"را دوباره بارگذاری کنید یا دوباره تلاش "
+"کنید."
+
+#: bazz-callback-widget.php:169
+msgid "Save the API key first, then connect Telegram."
+msgstr ""
+"ابتدا کلید API را ذخیره کنید، سپس Telegram را "
+"متصل کنید."
+
+#: bazz-callback-widget.php:170
+msgid "Sending request…"
+msgstr "در حال ارسال درخواست…"
+
+#: bazz-callback-widget.php:171
+msgid "Failed to connect Telegram."
+msgstr "اتصال Telegram ناموفق بود."
+
+#: bazz-callback-widget.php:172
+msgid "Failed to connect Telegram. Please try again."
+msgstr ""
+"اتصال Telegram ناموفق بود. لطفاً دوباره تلاش "
+"کنید."
+
+#: bazz-callback-widget.php:173
+msgid "Disconnect Telegram? The stored API key will be removed from this site."
+msgstr ""
+"اتصال Telegram قطع شود؟ کلید API ذخیره‌شده از "
+"این سایت حذف خواهد شد."
+
+#: bazz-callback-widget.php:174
+msgid "Disconnecting…"
+msgstr "در حال قطع اتصال…"
+
+#: bazz-callback-widget.php:175
+msgid "Failed to disconnect Telegram."
+msgstr "قطع اتصال Telegram ناموفق بود."
+
+#: bazz-callback-widget.php:176
+msgid "Failed to disconnect Telegram. Please try again."
+msgstr ""
+"قطع اتصال Telegram ناموفق بود. لطفاً دوباره "
+"تلاش کنید."
+
+#: bazz-callback-widget.php:193
 msgid "The client wasn't introduced"
 msgstr "مشتری معرفی نشده است"
 
-#: bazz-callback-widget.php:168
+#: bazz-callback-widget.php:208
 msgid "[FROM BAZZ WIDGET]"
 msgstr "[از BAZZ WIDGET]"
 
-#: bazz-callback-widget.php:169
+#: bazz-callback-widget.php:209
 msgid "Phone"
 msgstr "تلفن"
 
-#: bazz-callback-widget.php:170
+#: bazz-callback-widget.php:210
 msgid "Name"
 msgstr "نام"
 
-#: bazz-callback-widget.php:171
+#: bazz-callback-widget.php:211
 msgid "From page"
 msgstr "از صفحه"
 
-#: bazz-callback-widget.php:229
+#: bazz-callback-widget.php:284
 msgid "CALL ME"
 msgstr "تماس بگير"
 
-#: bazz-callback-widget.php:236
+#: bazz-callback-widget.php:291
 msgid "you"
 msgstr "با شما"
 
-#: bazz-callback-widget.php:240
+#: bazz-callback-widget.php:295
 #, php-format
 msgid "We will call %s back in the near future!"
 msgstr "ما در آینده نزدیک %s تماس خواهیم گرفت!"
 
-#: bazz-callback-widget.php:253
+#: bazz-callback-widget.php:308
 #, php-format
 msgid "We will call %s back in %s seconds!"
 msgstr "%s را در %s ثانیه تماس خواهیم گرفت!"
 
-#: bazz-callback-widget.php:261
+#: bazz-callback-widget.php:316
 msgid "Phone here"
 msgstr "درج تلفن"
 
-#: bazz-callback-widget.php:263
+#: bazz-callback-widget.php:318
 msgid "Call me!"
 msgstr "تماس بگير"
 
-#: bazz-callback-widget.php:267
+#: bazz-callback-widget.php:322
 msgid "Introduce yourself, and we'll call you by name"
-msgstr "خودتان را معرفی کنید و ما با نام شما تماس بگيريم"
+msgstr ""
+"خودتان را معرفی کنید و ما با نام شما تماس "
+"بگيريم"
 
-#: bazz-callback-widget.php:269
+#: bazz-callback-widget.php:324
 msgid "name here"
 msgstr "درج نام"
 
-#: bazz-callback-widget.php:283
+#: bazz-callback-widget.php:338
 msgid "Settings"
 msgstr "تنظيمات"
 
-#: bazz-callback-widget.php:319
+#: bazz-callback-widget.php:416
+msgid "Invalid API key. The previous key was kept."
+msgstr "کلید API نامعتبر است. کلید قبلی حفظ شد."
+
+#: bazz-callback-widget.php:436
 msgid "Hi there! This is settings of the"
 msgstr "سلام!این محل تنظیمات...است"
 
-#: bazz-callback-widget.php:320
+#: bazz-callback-widget.php:437
 msgid "Change the parameters to the your discretion."
 msgstr "پارامترها را به اختیار خود تغییر دهید"
 
-#: bazz-callback-widget.php:325
+#: bazz-callback-widget.php:440
+msgid "General"
+msgstr "عمومی"
+
+#: bazz-callback-widget.php:441
+msgid "Telegram"
+msgstr "Telegram"
+
+#: bazz-callback-widget.php:453
 msgid "Color scheme:"
 msgstr "انتخاب رنگ"
 
-#: bazz-callback-widget.php:330
+#: bazz-callback-widget.php:458
 msgid "To send the message to:"
 msgstr "برای ارسال پیام به:"
 
-#: bazz-callback-widget.php:339
+#: bazz-callback-widget.php:463
 msgid "Specify working time:"
 msgstr "تعیین زمان کار"
 
-#: bazz-callback-widget.php:369
+#: bazz-callback-widget.php:498
 #, php-format
 msgid "The working day with %s h to %s h"
 msgstr "برنامه کاری: از %s ساعت تا %s ساعتs"
 
-#: bazz-callback-widget.php:373
+#: bazz-callback-widget.php:502
 msgid "*The time zone is using WordPress settings."
-msgstr "منطقه زمانی از تنظیمات وردپرس استفاده می کند"
+msgstr ""
+"منطقه زمانی از تنظیمات وردپرس استفاده می "
+"کند"
 
-#: bazz-callback-widget.php:374
+#: bazz-callback-widget.php:503
 #, php-format
 msgid "For now is %s"
 msgstr "اکنون %s"
 
-#: bazz-callback-widget.php:378
+#: bazz-callback-widget.php:508
 msgid "The countdown will be started on"
 msgstr "شمارش معکوس در آغاز خواهد شد"
 
-#: bazz-callback-widget.php:380
+#: bazz-callback-widget.php:511
 msgid "seconds."
 msgstr " ثانیه"
 
-#: bazz-callback-widget.php:382
+#: bazz-callback-widget.php:512
 msgid "Set 0 and countdown functionality will be disabled"
-msgstr "تنظیم 0 و عملکرد شمارش معکوس غیر فعال خواهد شد"
+msgstr ""
+"تنظیم 0 و عملکرد شمارش معکوس غیر فعال خواهد "
+"شد"
 
-#: bazz-callback-widget.php:385
+#: bazz-callback-widget.php:516
 msgid "The text after sending in working hours (afternoon):"
 msgstr "متن در ساعت غير کاري (شب):"
 
-#: bazz-callback-widget.php:389
+#: bazz-callback-widget.php:520
 msgid "The text after sending in NOT working hours (night):"
 msgstr "متن در ساعت کاری (بعد از ظهر):"
 
-#: bazz-callback-widget.php:394
+#: bazz-callback-widget.php:525
 msgid "Your clients are from Russia?"
 msgstr "آیا مشتریان شما از روسیه هستند؟"
 
-#: bazz-callback-widget.php:398
+#: bazz-callback-widget.php:530
 msgid "Yes"
 msgstr "بله"
 
-#: bazz-callback-widget.php:401
+#: bazz-callback-widget.php:533
 msgid "No"
 msgstr "نه"
 
-#: bazz-callback-widget.php:406
+#: bazz-callback-widget.php:543
 msgid "Distance from the window bottom"
 msgstr "فاصله از پایین پنجره"
 
-#: bazz-callback-widget.php:411
+#: bazz-callback-widget.php:548
 msgid "Show on the left/right side"
 msgstr "نمایش در سمت چپ / راست"
 
-#: bazz-callback-widget.php:415
+#: bazz-callback-widget.php:553
 msgid "Left"
 msgstr "چپ"
 
-#: bazz-callback-widget.php:418
+#: bazz-callback-widget.php:556
 msgid "Right"
 msgstr "راست"
 
-#: bazz-callback-widget.php:422
+#: bazz-callback-widget.php:563
+#: bazz-callback-widget.php:617
 msgid "Save"
 msgstr "ذخيره"
+
+#: bazz-callback-widget.php:584
+msgid "Open Telegram"
+msgstr "باز کردن Telegram"
+
+#: bazz-callback-widget.php:587
+msgid "Restart connection"
+msgstr "راه‌اندازی مجدد اتصال"
+
+#: bazz-callback-widget.php:587
+msgid "Connect Telegram"
+msgstr "اتصال Telegram"
+
+#: bazz-callback-widget.php:588
+msgid ""
+"Connects the site through the Telegram bot. The API key is saved "
+"automatically after confirmation."
+msgstr ""
+"سایت را از طریق ربات Telegram متصل می‌کند. "
+"کلید API پس از تأیید به‌طور خودکار ذخیره "
+"می‌شود."
+
+#: bazz-callback-widget.php:595
+msgid "Send callback requests to Telegram"
+msgstr "ارسال درخواست‌های بازگشت تماس به Telegram"
+
+#: bazz-callback-widget.php:600
+msgid "Enter API key manually"
+msgstr "وارد کردن دستی کلید API"
+
+#: bazz-callback-widget.php:602
+msgid "API key"
+msgstr "کلید API"
+
+#: bazz-callback-widget.php:605
+msgid "Leave this field empty to keep the current key."
+msgstr ""
+"برای حفظ کلید فعلی، این فیلد را خالی "
+"بگذارید."
+
+#: bazz-callback-widget.php:610
+msgid "Manage connection"
+msgstr "مدیریت اتصال"
+
+#: bazz-callback-widget.php:611
+msgid ""
+"Disconnecting removes the stored API key from this site. Telegram "
+"notifications will stop until you connect again."
+msgstr ""
+"قطع اتصال، کلید API ذخیره‌شده را از این "
+"سایت حذف می‌کند. اعلان‌های Telegram تا زمان "
+"اتصال مجدد متوقف می‌شوند."
+
+#: bazz-callback-widget.php:612
+msgid "Disconnect Telegram"
+msgstr "قطع اتصال Telegram"
+
+#: bazz-callback-widget.php:743
+msgid "Connected"
+msgstr "متصل"
+
+#: bazz-callback-widget.php:747
+msgid "Waiting for confirmation…"
+msgstr "در انتظار تأیید…"
+
+#: bazz-callback-widget.php:750
+msgid "Not connected"
+msgstr "متصل نیست"
+
+#: bazz-callback-widget.php:831
+msgid "Invalid registration token."
+msgstr "توکن ثبت‌نام نامعتبر است."
+
+#: bazz-callback-widget.php:857
+#: bazz-callback-widget.php:867
+msgid "Invalid API key."
+msgstr "کلید API نامعتبر است."
+
+#: bazz-callback-widget.php:886
+msgid "API key saved."
+msgstr "کلید API ذخیره شد."
+
+#: bazz-callback-widget.php:901
+#: bazz-callback-widget.php:1004
+#: bazz-callback-widget.php:1038
+msgid "Invalid request. Please reload the page."
+msgstr ""
+"درخواست نامعتبر است. لطفاً صفحه را دوباره "
+"بارگذاری کنید."
+
+#: bazz-callback-widget.php:905
+msgid "Telegram is already connected. Disconnect it first to connect again."
+msgstr ""
+"Telegram قبلاً متصل شده است. برای اتصال مجدد، "
+"ابتدا آن را قطع کنید."
+
+#: bazz-callback-widget.php:975
+#, php-format
+msgid "Failed to register the site in the bot: %s"
+msgstr "ثبت سایت در ربات ناموفق بود: %s"
 
 #. Name of the plugin
 msgid "Bazz CallBack Widget"
@@ -175,7 +344,9 @@ msgstr "Bazz CallBack Widget"
 
 #. Description of the plugin
 msgid "This plugin makes a simple widget for callback on your website."
-msgstr "این افزونه یک ویجت ساده برای تماس تلفنی در وب سایت شما ایجاد می کند."
+msgstr ""
+"این افزونه یک ویجت ساده برای تماس تلفنی در "
+"وب سایت شما ایجاد می کند."
 
 #. URI of the plugin
 #. Author URI of the plugin

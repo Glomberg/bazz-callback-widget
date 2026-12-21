@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-03-19 08:55+0000\n"
-"PO-Revision-Date: 2020-03-19 09:00+0000\n"
+"POT-Creation-Date: 2026-12-21 18:54+0300\n"
+"PO-Revision-Date: 2026-12-21 18:54+0300\n"
 "Language-Team: Dutch\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Language: nl_NL\n"
 "X-Loco-Version: 2.3.1; wp-5.3.2"
 
-#: bazz-callback-widget.php:48
+#: bazz-callback-widget.php:56
 msgid ""
 "The loading is extremely high, we will call you back in the near future. "
 "Thanks!"
@@ -22,156 +22,298 @@ msgstr ""
 "Het laden is extreem hoog, wij bellen terug naar u in de nabije toekomst. "
 "Bedankt!"
 
-#: bazz-callback-widget.php:49
-msgid ""
-"Unfortunately, we don't work for now. We will call you back tomorrow! Thanks!"
+#: bazz-callback-widget.php:57
+msgid "Unfortunately, we don't work for now. We will call you back tomorrow! Thanks!"
 msgstr ""
 "Jammer genoeg zijn wij momenteel niet beschikbaar. Wij bellen u morgen! "
 "Bedankt!"
 
-#: bazz-callback-widget.php:153
+#: bazz-callback-widget.php:168
+msgid "Could not wait for confirmation. Reload the page or try again."
+msgstr "Kon niet wachten op bevestiging. Herlaad de pagina of probeer het opnieuw."
+
+#: bazz-callback-widget.php:169
+msgid "Save the API key first, then connect Telegram."
+msgstr "Sla eerst de API-sleutel op en verbind daarna Telegram."
+
+#: bazz-callback-widget.php:170
+msgid "Sending request…"
+msgstr "Verzoek wordt verzonden…"
+
+#: bazz-callback-widget.php:171
+msgid "Failed to connect Telegram."
+msgstr "Kan Telegram niet verbinden."
+
+#: bazz-callback-widget.php:172
+msgid "Failed to connect Telegram. Please try again."
+msgstr "Kan Telegram niet verbinden. Probeer het opnieuw."
+
+#: bazz-callback-widget.php:173
+msgid "Disconnect Telegram? The stored API key will be removed from this site."
+msgstr ""
+"Telegram loskoppelen? De opgeslagen API-sleutel wordt van deze site "
+"verwijderd."
+
+#: bazz-callback-widget.php:174
+msgid "Disconnecting…"
+msgstr "Loskoppelen…"
+
+#: bazz-callback-widget.php:175
+msgid "Failed to disconnect Telegram."
+msgstr "Kan Telegram niet loskoppelen."
+
+#: bazz-callback-widget.php:176
+msgid "Failed to disconnect Telegram. Please try again."
+msgstr "Kan Telegram niet loskoppelen. Probeer het opnieuw."
+
+#: bazz-callback-widget.php:193
 msgid "The client wasn't introduced"
 msgstr "De klant was niet voorgesteld"
 
-#: bazz-callback-widget.php:168
+#: bazz-callback-widget.php:208
 msgid "[FROM BAZZ WIDGET]"
 msgstr "[Van BAZZ callback widget]"
 
-#: bazz-callback-widget.php:169
+#: bazz-callback-widget.php:209
 msgid "Phone"
 msgstr "Telefoonnummer"
 
-#: bazz-callback-widget.php:170
+#: bazz-callback-widget.php:210
 msgid "Name"
 msgstr "Naam"
 
-#: bazz-callback-widget.php:171
+#: bazz-callback-widget.php:211
 msgid "From page"
 msgstr "Fra side"
 
-#: bazz-callback-widget.php:229
+#: bazz-callback-widget.php:284
 msgid "CALL ME"
 msgstr "BEL ME NU"
 
-#: bazz-callback-widget.php:236
+#: bazz-callback-widget.php:291
 msgid "you"
 msgstr "u"
 
-#: bazz-callback-widget.php:240
+#: bazz-callback-widget.php:295
 #, php-format
 msgid "We will call %s back in the near future!"
 msgstr "We bellen %s binnenkort terug!"
 
-#: bazz-callback-widget.php:253
+#: bazz-callback-widget.php:308
 #, php-format
 msgid "We will call %s back in %s seconds!"
 msgstr "We bellen %s binnen %s seconden terug!"
 
-#: bazz-callback-widget.php:261
+#: bazz-callback-widget.php:316
 msgid "Phone here"
 msgstr "Uw tel. nr. hier"
 
-#: bazz-callback-widget.php:263
+#: bazz-callback-widget.php:318
 msgid "Call me!"
 msgstr "Bel mij!"
 
-#: bazz-callback-widget.php:267
+#: bazz-callback-widget.php:322
 msgid "Introduce yourself, and we'll call you by name"
 msgstr "De persoon die wij terug bellen is genaamd..."
 
-#: bazz-callback-widget.php:269
+#: bazz-callback-widget.php:324
 msgid "name here"
 msgstr "Uw naam hier"
 
-#: bazz-callback-widget.php:283
+#: bazz-callback-widget.php:338
 msgid "Settings"
 msgstr "Instellingen"
 
-#: bazz-callback-widget.php:319
+#: bazz-callback-widget.php:416
+msgid "Invalid API key. The previous key was kept."
+msgstr "Ongeldige API-sleutel. De vorige sleutel is behouden."
+
+#: bazz-callback-widget.php:436
 msgid "Hi there! This is settings of the"
 msgstr "Hallo! Dit zijn de instellingen van "
 
-#: bazz-callback-widget.php:320
+#: bazz-callback-widget.php:437
 msgid "Change the parameters to the your discretion."
 msgstr "Verander de parameters naar uw wensen"
 
-#: bazz-callback-widget.php:325
+#: bazz-callback-widget.php:440
+msgid "General"
+msgstr "Algemeen"
+
+#: bazz-callback-widget.php:441
+msgid "Telegram"
+msgstr "Telegram"
+
+#: bazz-callback-widget.php:453
 msgid "Color scheme:"
 msgstr "Kleuren:"
 
-#: bazz-callback-widget.php:330
+#: bazz-callback-widget.php:458
 msgid "To send the message to:"
 msgstr "Verzend de notificatie naar:"
 
-#: bazz-callback-widget.php:339
+#: bazz-callback-widget.php:463
 msgid "Specify working time:"
 msgstr "Stel de werkuren in:"
 
-#: bazz-callback-widget.php:369
+#: bazz-callback-widget.php:498
 #, php-format
 msgid "The working day with %s h to %s h"
 msgstr "De werkdag is van %s uur tot %s uur"
 
-#: bazz-callback-widget.php:373
+#: bazz-callback-widget.php:502
 msgid "*The time zone is using WordPress settings."
 msgstr "*De tijdszone is gebaseerd op de Wordpress instellingen."
 
-#: bazz-callback-widget.php:374
+#: bazz-callback-widget.php:503
 #, php-format
 msgid "For now is %s"
 msgstr "Het is nu %s"
 
-#: bazz-callback-widget.php:378
+#: bazz-callback-widget.php:508
 msgid "The countdown will be started on"
 msgstr "Het aftellen zal beginnen op"
 
-#: bazz-callback-widget.php:380
+#: bazz-callback-widget.php:511
 msgid "seconds."
 msgstr "seconden."
 
-#: bazz-callback-widget.php:382
+#: bazz-callback-widget.php:512
 msgid "Set 0 and countdown functionality will be disabled"
 msgstr "Zet op 0 om het aftellen uit te schakelen"
 
-#: bazz-callback-widget.php:385
+#: bazz-callback-widget.php:516
 msgid "The text after sending in working hours (afternoon):"
 msgstr "De tekst tijdens werkuren:"
 
-#: bazz-callback-widget.php:389
+#: bazz-callback-widget.php:520
 msgid "The text after sending in NOT working hours (night):"
 msgstr "De tekst tijdens niet-werkuren:"
 
-#: bazz-callback-widget.php:394
+#: bazz-callback-widget.php:525
 msgid "Your clients are from Russia?"
 msgstr "Uw cliënten komen uit Rusland?"
 
-#: bazz-callback-widget.php:398
+#: bazz-callback-widget.php:530
 msgid "Yes"
 msgstr "Ja"
 
-#: bazz-callback-widget.php:401
+#: bazz-callback-widget.php:533
 msgid "No"
 msgstr "Nee"
 
-#: bazz-callback-widget.php:406
+#: bazz-callback-widget.php:543
 msgid "Distance from the window bottom"
 msgstr "Afstand van de onderkant van het venster"
 
-#: bazz-callback-widget.php:411
+#: bazz-callback-widget.php:548
 msgid "Show on the left/right side"
 msgstr "Toon aan de linker-/rechterkant"
 
-#: bazz-callback-widget.php:415
+#: bazz-callback-widget.php:553
 msgid "Left"
 msgstr "Links"
 
-#: bazz-callback-widget.php:418
+#: bazz-callback-widget.php:556
 msgid "Right"
 msgstr "Rechts"
 
-#: bazz-callback-widget.php:422
+#: bazz-callback-widget.php:563
+#: bazz-callback-widget.php:617
 msgid "Save"
 msgstr "Opslaan"
+
+#: bazz-callback-widget.php:584
+msgid "Open Telegram"
+msgstr "Telegram openen"
+
+#: bazz-callback-widget.php:587
+msgid "Restart connection"
+msgstr "Verbinding opnieuw starten"
+
+#: bazz-callback-widget.php:587
+msgid "Connect Telegram"
+msgstr "Telegram verbinden"
+
+#: bazz-callback-widget.php:588
+msgid ""
+"Connects the site through the Telegram bot. The API key is saved "
+"automatically after confirmation."
+msgstr ""
+"Verbindt de site via de Telegram-bot. De API-sleutel wordt na bevestiging "
+"automatisch opgeslagen."
+
+#: bazz-callback-widget.php:595
+msgid "Send callback requests to Telegram"
+msgstr "Terugbelverzoeken naar Telegram sturen"
+
+#: bazz-callback-widget.php:600
+msgid "Enter API key manually"
+msgstr "API-sleutel handmatig invoeren"
+
+#: bazz-callback-widget.php:602
+msgid "API key"
+msgstr "API-sleutel"
+
+#: bazz-callback-widget.php:605
+msgid "Leave this field empty to keep the current key."
+msgstr "Laat dit veld leeg om de huidige sleutel te behouden."
+
+#: bazz-callback-widget.php:610
+msgid "Manage connection"
+msgstr "Verbinding beheren"
+
+#: bazz-callback-widget.php:611
+msgid ""
+"Disconnecting removes the stored API key from this site. Telegram "
+"notifications will stop until you connect again."
+msgstr ""
+"Bij loskoppelen wordt de opgeslagen API-sleutel van deze site verwijderd. "
+"Telegram-meldingen stoppen totdat de verbinding opnieuw tot stand is gebracht."
+
+#: bazz-callback-widget.php:612
+msgid "Disconnect Telegram"
+msgstr "Telegram loskoppelen"
+
+#: bazz-callback-widget.php:743
+msgid "Connected"
+msgstr "Verbonden"
+
+#: bazz-callback-widget.php:747
+msgid "Waiting for confirmation…"
+msgstr "Wachten op bevestiging…"
+
+#: bazz-callback-widget.php:750
+msgid "Not connected"
+msgstr "Niet verbonden"
+
+#: bazz-callback-widget.php:831
+msgid "Invalid registration token."
+msgstr "Ongeldig registratietoken."
+
+#: bazz-callback-widget.php:857
+#: bazz-callback-widget.php:867
+msgid "Invalid API key."
+msgstr "Ongeldige API-sleutel."
+
+#: bazz-callback-widget.php:886
+msgid "API key saved."
+msgstr "API-sleutel opgeslagen."
+
+#: bazz-callback-widget.php:901
+#: bazz-callback-widget.php:1004
+#: bazz-callback-widget.php:1038
+msgid "Invalid request. Please reload the page."
+msgstr "Ongeldig verzoek. Herlaad de pagina."
+
+#: bazz-callback-widget.php:905
+msgid "Telegram is already connected. Disconnect it first to connect again."
+msgstr "Telegram is al verbonden. Koppel het eerst los om opnieuw te verbinden."
+
+#: bazz-callback-widget.php:975
+#, php-format
+msgid "Failed to register the site in the bot: %s"
+msgstr "Kan de site niet registreren in de bot: %s"
 
 #. Name of the plugin
 msgid "Bazz CallBack Widget"

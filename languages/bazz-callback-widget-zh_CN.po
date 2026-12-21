@@ -1,7 +1,7 @@
 # Translation of Bazz CallBack Widget in Russian
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2020-03-19 09:03+0000\n"
+"PO-Revision-Date: 2026-12-21 18:54+0300\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -10,166 +10,304 @@ msgstr ""
 "X-Generator: Loco https://localise.biz/\n"
 "Project-Id-Version: 4.5.x\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-03-19 08:55+0000\n"
+"POT-Creation-Date: 2026-12-21 18:54+0300\n"
 "Last-Translator: admin <bazz@bk.ru>\n"
 "Language-Team: Chinese (China)\n"
 "Language: zh_CN\n"
 "X-Loco-Version: 2.3.1; wp-5.3.2"
 
-#: bazz-callback-widget.php:48
+#: bazz-callback-widget.php:56
 msgid ""
 "The loading is extremely high, we will call you back in the near future. "
 "Thanks!"
 msgstr "电话忙，我们会尽快回电。谢谢！"
 
-#: bazz-callback-widget.php:49
-msgid ""
-"Unfortunately, we don't work for now. We will call you back tomorrow! Thanks!"
+#: bazz-callback-widget.php:57
+msgid "Unfortunately, we don't work for now. We will call you back tomorrow! Thanks!"
 msgstr "抱歉，我已经休息了，明天给您回电。谢谢"
 
-#: bazz-callback-widget.php:153
+#: bazz-callback-widget.php:168
+msgid "Could not wait for confirmation. Reload the page or try again."
+msgstr "未能等待确认。请刷新页面或重试。"
+
+#: bazz-callback-widget.php:169
+msgid "Save the API key first, then connect Telegram."
+msgstr "请先保存 API 密钥，然后再连接 Telegram。"
+
+#: bazz-callback-widget.php:170
+msgid "Sending request…"
+msgstr "正在发送请求…"
+
+#: bazz-callback-widget.php:171
+msgid "Failed to connect Telegram."
+msgstr "连接 Telegram 失败。"
+
+#: bazz-callback-widget.php:172
+msgid "Failed to connect Telegram. Please try again."
+msgstr "连接 Telegram 失败。请重试。"
+
+#: bazz-callback-widget.php:173
+msgid "Disconnect Telegram? The stored API key will be removed from this site."
+msgstr "断开 Telegram？已保存的 API 密钥将从此站点移除。"
+
+#: bazz-callback-widget.php:174
+msgid "Disconnecting…"
+msgstr "正在断开连接…"
+
+#: bazz-callback-widget.php:175
+msgid "Failed to disconnect Telegram."
+msgstr "断开 Telegram 失败。"
+
+#: bazz-callback-widget.php:176
+msgid "Failed to disconnect Telegram. Please try again."
+msgstr "断开 Telegram 失败。请重试。"
+
+#: bazz-callback-widget.php:193
 msgid "The client wasn't introduced"
 msgstr "请问怎么称呼"
 
-#: bazz-callback-widget.php:168
+#: bazz-callback-widget.php:208
 msgid "[FROM BAZZ WIDGET]"
 msgstr "[来自Bazz CallBack回电工具]"
 
-#: bazz-callback-widget.php:169
+#: bazz-callback-widget.php:209
 msgid "Phone"
 msgstr "电话"
 
-#: bazz-callback-widget.php:170
+#: bazz-callback-widget.php:210
 msgid "Name"
 msgstr "姓名"
 
-#: bazz-callback-widget.php:171
+#: bazz-callback-widget.php:211
 msgid "From page"
 msgstr "從頁面"
 
-#: bazz-callback-widget.php:229
+#: bazz-callback-widget.php:284
 msgid "CALL ME"
 msgstr "回电"
 
-#: bazz-callback-widget.php:236
+#: bazz-callback-widget.php:291
 msgid "you"
 msgstr "您"
 
-#: bazz-callback-widget.php:240
+#: bazz-callback-widget.php:295
 #, php-format
 msgid "We will call %s back in the near future!"
 msgstr "我会尽快给 %s 回电。"
 
-#: bazz-callback-widget.php:253
+#: bazz-callback-widget.php:308
 #, php-format
 msgid "We will call %s back in %s seconds!"
 msgstr "我会给 %s 回电，在 %s 秒内。"
 
-#: bazz-callback-widget.php:261
+#: bazz-callback-widget.php:316
 msgid "Phone here"
 msgstr "电话填这"
 
-#: bazz-callback-widget.php:263
+#: bazz-callback-widget.php:318
 msgid "Call me!"
 msgstr "请回电！"
 
-#: bazz-callback-widget.php:267
+#: bazz-callback-widget.php:322
 msgid "Introduce yourself, and we'll call you by name"
 msgstr "填写您的名字，方便我们称呼您。"
 
-#: bazz-callback-widget.php:269
+#: bazz-callback-widget.php:324
 msgid "name here"
 msgstr "姓名填这"
 
-#: bazz-callback-widget.php:283
+#: bazz-callback-widget.php:338
 msgid "Settings"
 msgstr "设置"
 
-#: bazz-callback-widget.php:319
+#: bazz-callback-widget.php:416
+msgid "Invalid API key. The previous key was kept."
+msgstr "API 密钥无效。已保留之前的密钥。"
+
+#: bazz-callback-widget.php:436
 msgid "Hi there! This is settings of the"
 msgstr "您好。在这设置"
 
-#: bazz-callback-widget.php:320
+#: bazz-callback-widget.php:437
 msgid "Change the parameters to the your discretion."
 msgstr "根据您的情况调整参数。"
 
-#: bazz-callback-widget.php:325
+#: bazz-callback-widget.php:440
+msgid "General"
+msgstr "常规"
+
+#: bazz-callback-widget.php:441
+msgid "Telegram"
+msgstr "Telegram"
+
+#: bazz-callback-widget.php:453
 msgid "Color scheme:"
 msgstr "颜色设置："
 
-#: bazz-callback-widget.php:330
+#: bazz-callback-widget.php:458
 msgid "To send the message to:"
 msgstr "发送信息给："
 
-#: bazz-callback-widget.php:339
+#: bazz-callback-widget.php:463
 msgid "Specify working time:"
 msgstr "专属工作时间："
 
-#: bazz-callback-widget.php:369
+#: bazz-callback-widget.php:498
 #, php-format
 msgid "The working day with %s h to %s h"
 msgstr "工作是从 %s 点到 %s 点"
 
-#: bazz-callback-widget.php:373
+#: bazz-callback-widget.php:502
 msgid "*The time zone is using WordPress settings."
 msgstr "*使用WordPress时区设置."
 
-#: bazz-callback-widget.php:374
+#: bazz-callback-widget.php:503
 #, php-format
 msgid "For now is %s"
 msgstr "现在有 %s"
 
-#: bazz-callback-widget.php:378
+#: bazz-callback-widget.php:508
 msgid "The countdown will be started on"
 msgstr "倒计时开始于"
 
-#: bazz-callback-widget.php:380
+#: bazz-callback-widget.php:511
 msgid "seconds."
 msgstr "秒"
 
-#: bazz-callback-widget.php:382
+#: bazz-callback-widget.php:512
 msgid "Set 0 and countdown functionality will be disabled"
 msgstr "设置为0，倒计时将不启用"
 
-#: bazz-callback-widget.php:385
+#: bazz-callback-widget.php:516
 msgid "The text after sending in working hours (afternoon):"
 msgstr "信息发送自工作时间 (下午)："
 
-#: bazz-callback-widget.php:389
+#: bazz-callback-widget.php:520
 msgid "The text after sending in NOT working hours (night):"
 msgstr "信息发送自休息时间(夜间)："
 
-#: bazz-callback-widget.php:394
+#: bazz-callback-widget.php:525
 msgid "Your clients are from Russia?"
 msgstr "你的客户来自俄国？ (俄国的电话以 +7开始)"
 
-#: bazz-callback-widget.php:398
+#: bazz-callback-widget.php:530
 msgid "Yes"
 msgstr "好的"
 
-#: bazz-callback-widget.php:401
+#: bazz-callback-widget.php:533
 msgid "No"
 msgstr "不好"
 
-#: bazz-callback-widget.php:406
+#: bazz-callback-widget.php:543
 msgid "Distance from the window bottom"
 msgstr "与屏幕底边的距离"
 
-#: bazz-callback-widget.php:411
+#: bazz-callback-widget.php:548
 msgid "Show on the left/right side"
 msgstr "在左/右边显示"
 
-#: bazz-callback-widget.php:415
+#: bazz-callback-widget.php:553
 msgid "Left"
 msgstr "左"
 
-#: bazz-callback-widget.php:418
+#: bazz-callback-widget.php:556
 msgid "Right"
 msgstr "右"
 
-#: bazz-callback-widget.php:422
+#: bazz-callback-widget.php:563
+#: bazz-callback-widget.php:617
 msgid "Save"
 msgstr "保存"
+
+#: bazz-callback-widget.php:584
+msgid "Open Telegram"
+msgstr "打开 Telegram"
+
+#: bazz-callback-widget.php:587
+msgid "Restart connection"
+msgstr "重新开始连接"
+
+#: bazz-callback-widget.php:587
+msgid "Connect Telegram"
+msgstr "连接 Telegram"
+
+#: bazz-callback-widget.php:588
+msgid ""
+"Connects the site through the Telegram bot. The API key is saved "
+"automatically after confirmation."
+msgstr "通过 Telegram 机器人连接站点。确认后将自动保存 API 密钥。"
+
+#: bazz-callback-widget.php:595
+msgid "Send callback requests to Telegram"
+msgstr "将回电请求发送到 Telegram"
+
+#: bazz-callback-widget.php:600
+msgid "Enter API key manually"
+msgstr "手动输入 API 密钥"
+
+#: bazz-callback-widget.php:602
+msgid "API key"
+msgstr "API 密钥"
+
+#: bazz-callback-widget.php:605
+msgid "Leave this field empty to keep the current key."
+msgstr "留空此字段以保留当前密钥。"
+
+#: bazz-callback-widget.php:610
+msgid "Manage connection"
+msgstr "管理连接"
+
+#: bazz-callback-widget.php:611
+msgid ""
+"Disconnecting removes the stored API key from this site. Telegram "
+"notifications will stop until you connect again."
+msgstr ""
+"断开连接将从此站点移除已保存的 API 密钥。Telegram "
+"通知将停止，直到您重新连接。"
+
+#: bazz-callback-widget.php:612
+msgid "Disconnect Telegram"
+msgstr "断开 Telegram"
+
+#: bazz-callback-widget.php:743
+msgid "Connected"
+msgstr "已连接"
+
+#: bazz-callback-widget.php:747
+msgid "Waiting for confirmation…"
+msgstr "正在等待确认…"
+
+#: bazz-callback-widget.php:750
+msgid "Not connected"
+msgstr "未连接"
+
+#: bazz-callback-widget.php:831
+msgid "Invalid registration token."
+msgstr "注册令牌无效。"
+
+#: bazz-callback-widget.php:857
+#: bazz-callback-widget.php:867
+msgid "Invalid API key."
+msgstr "API 密钥无效。"
+
+#: bazz-callback-widget.php:886
+msgid "API key saved."
+msgstr "API 密钥已保存。"
+
+#: bazz-callback-widget.php:901
+#: bazz-callback-widget.php:1004
+#: bazz-callback-widget.php:1038
+msgid "Invalid request. Please reload the page."
+msgstr "请求无效。请刷新页面。"
+
+#: bazz-callback-widget.php:905
+msgid "Telegram is already connected. Disconnect it first to connect again."
+msgstr "Telegram 已连接。请先断开连接，然后再重新连接。"
+
+#: bazz-callback-widget.php:975
+#, php-format
+msgid "Failed to register the site in the bot: %s"
+msgstr "在机器人中注册站点失败：%s"
 
 #. Name of the plugin
 msgid "Bazz CallBack Widget"

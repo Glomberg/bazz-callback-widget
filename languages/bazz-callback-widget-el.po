@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Bazz CallBack Widget\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-03-19 08:55+0000\n"
-"PO-Revision-Date: 2020-03-19 08:58+0000\n"
+"POT-Creation-Date: 2026-12-21 18:54+0300\n"
+"PO-Revision-Date: 2026-12-21 18:54+0300\n"
 "Last-Translator: admin <bazz@bk.ru>\n"
 "Language-Team: Greek\n"
 "Language: el\n"
@@ -14,162 +14,334 @@ msgstr ""
 "X-Generator: Loco https://localise.biz/\n"
 "X-Loco-Version: 2.3.1; wp-5.3.2"
 
-#: bazz-callback-widget.php:48
+#: bazz-callback-widget.php:56
 msgid ""
 "The loading is extremely high, we will call you back in the near future. "
 "Thanks!"
 msgstr ""
-"Η φόρτωση είναι εξαιρετικά υψηλή, θα σας καλέσουμε ξανά στο εγγύς μέλλον. "
+"Η φόρτωση είναι εξαιρετικά υψηλή, θα σας "
+"καλέσουμε ξανά στο εγγύς μέλλον. "
 "Ευχαριστώ!"
 
-#: bazz-callback-widget.php:49
-msgid ""
-"Unfortunately, we don't work for now. We will call you back tomorrow! Thanks!"
-msgstr "Δυστυχώς είμαστε κλειστά. Θα σας καλέσουμε αύριο! Ευχαριστούμε!"
+#: bazz-callback-widget.php:57
+msgid "Unfortunately, we don't work for now. We will call you back tomorrow! Thanks!"
+msgstr ""
+"Δυστυχώς είμαστε κλειστά. Θα σας "
+"καλέσουμε αύριο! Ευχαριστούμε!"
 
-#: bazz-callback-widget.php:153
+#: bazz-callback-widget.php:168
+msgid "Could not wait for confirmation. Reload the page or try again."
+msgstr ""
+"Δεν ήταν δυνατή η αναμονή για επιβεβαίωση. "
+"Ανανεώστε τη σελίδα ή δοκιμάστε ξανά."
+
+#: bazz-callback-widget.php:169
+msgid "Save the API key first, then connect Telegram."
+msgstr ""
+"Αποθηκεύστε πρώτα το κλειδί API και μετά "
+"συνδέστε το Telegram."
+
+#: bazz-callback-widget.php:170
+msgid "Sending request…"
+msgstr "Αποστολή αιτήματος…"
+
+#: bazz-callback-widget.php:171
+msgid "Failed to connect Telegram."
+msgstr "Αποτυχία σύνδεσης με το Telegram."
+
+#: bazz-callback-widget.php:172
+msgid "Failed to connect Telegram. Please try again."
+msgstr ""
+"Αποτυχία σύνδεσης με το Telegram. Δοκιμάστε "
+"ξανά."
+
+#: bazz-callback-widget.php:173
+msgid "Disconnect Telegram? The stored API key will be removed from this site."
+msgstr ""
+"Αποσύνδεση του Telegram; Το αποθηκευμένο "
+"κλειδί API θα αφαιρεθεί από αυτόν τον "
+"ιστότοπο."
+
+#: bazz-callback-widget.php:174
+msgid "Disconnecting…"
+msgstr "Αποσύνδεση…"
+
+#: bazz-callback-widget.php:175
+msgid "Failed to disconnect Telegram."
+msgstr "Αποτυχία αποσύνδεσης από το Telegram."
+
+#: bazz-callback-widget.php:176
+msgid "Failed to disconnect Telegram. Please try again."
+msgstr ""
+"Αποτυχία αποσύνδεσης από το Telegram. "
+"Δοκιμάστε ξανά."
+
+#: bazz-callback-widget.php:193
 msgid "The client wasn't introduced"
 msgstr "Ο πελάτης δεν πληκτρολόγησς το όνομα του"
 
-#: bazz-callback-widget.php:168
+#: bazz-callback-widget.php:208
 msgid "[FROM BAZZ WIDGET]"
 msgstr "[από BAZZ WIDGET]"
 
-#: bazz-callback-widget.php:169
+#: bazz-callback-widget.php:209
 msgid "Phone"
 msgstr "Τηλέφωνο"
 
-#: bazz-callback-widget.php:170
+#: bazz-callback-widget.php:210
 msgid "Name"
 msgstr "Όνομα"
 
-#: bazz-callback-widget.php:171
+#: bazz-callback-widget.php:211
 msgid "From page"
 msgstr "Από τη σελίδα"
 
-#: bazz-callback-widget.php:229
+#: bazz-callback-widget.php:284
 msgid "CALL ME"
 msgstr "Καλέστε με"
 
-#: bazz-callback-widget.php:236
+#: bazz-callback-widget.php:291
 msgid "you"
 msgstr "Εσύ"
 
-#: bazz-callback-widget.php:240
+#: bazz-callback-widget.php:295
 #, php-format
 msgid "We will call %s back in the near future!"
 msgstr "Θα %s καλέσουμε στο εγγύς μέλλον!"
 
-#: bazz-callback-widget.php:253
+#: bazz-callback-widget.php:308
 #, php-format
 msgid "We will call %s back in %s seconds!"
 msgstr "Θα %s καλέσουμε σε %s δευτερόλεπτα"
 
-#: bazz-callback-widget.php:261
+#: bazz-callback-widget.php:316
 msgid "Phone here"
 msgstr "Το τηλέφωνο σας"
 
-#: bazz-callback-widget.php:263
+#: bazz-callback-widget.php:318
 msgid "Call me!"
 msgstr "Καλέστε με"
 
-#: bazz-callback-widget.php:267
+#: bazz-callback-widget.php:322
 msgid "Introduce yourself, and we'll call you by name"
-msgstr "Εισάγετε τα στοιχεία σας έτσι ώστε να σας προσφονούμε με το όνομα σας"
+msgstr ""
+"Εισάγετε τα στοιχεία σας έτσι ώστε να σας "
+"προσφονούμε με το όνομα σας"
 
-#: bazz-callback-widget.php:269
+#: bazz-callback-widget.php:324
 msgid "name here"
 msgstr "Το όνομα σας εδώ"
 
-#: bazz-callback-widget.php:283
+#: bazz-callback-widget.php:338
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
-#: bazz-callback-widget.php:319
+#: bazz-callback-widget.php:416
+msgid "Invalid API key. The previous key was kept."
+msgstr ""
+"Μη έγκυρο κλειδί API. Το προηγούμενο κλειδί "
+"διατηρήθηκε."
+
+#: bazz-callback-widget.php:436
 msgid "Hi there! This is settings of the"
 msgstr "Γεια σου! Αυτές είναι οι ρυθμίσεις του"
 
-#: bazz-callback-widget.php:320
+#: bazz-callback-widget.php:437
 msgid "Change the parameters to the your discretion."
 msgstr "Αλλάξτε τους παραμέτρους στα μέτρα σας"
 
-#: bazz-callback-widget.php:325
+#: bazz-callback-widget.php:440
+msgid "General"
+msgstr "Γενικά"
+
+#: bazz-callback-widget.php:441
+msgid "Telegram"
+msgstr "Telegram"
+
+#: bazz-callback-widget.php:453
 msgid "Color scheme:"
 msgstr "Σχέδιο Χρώματος:"
 
-#: bazz-callback-widget.php:330
+#: bazz-callback-widget.php:458
 msgid "To send the message to:"
 msgstr "Αποστολή μηνύματος σε"
 
-#: bazz-callback-widget.php:339
+#: bazz-callback-widget.php:463
 msgid "Specify working time:"
 msgstr "Προσδιορίστε το ωράριο λειτουργίας σας"
 
-#: bazz-callback-widget.php:369
+#: bazz-callback-widget.php:498
 #, php-format
 msgid "The working day with %s h to %s h"
 msgstr "Οι εργάσιμες μέρες είναι από %s h μέχρι %s h "
 
-#: bazz-callback-widget.php:373
+#: bazz-callback-widget.php:502
 msgid "*The time zone is using WordPress settings."
-msgstr "Η ζώνη ώρας χρησιμοποιεί τις ρυθμίσεις του WordPress"
+msgstr ""
+"Η ζώνη ώρας χρησιμοποιεί τις ρυθμίσεις "
+"του WordPress"
 
-#: bazz-callback-widget.php:374
+#: bazz-callback-widget.php:503
 #, php-format
 msgid "For now is %s"
 msgstr "Τώρα είναι %s"
 
-#: bazz-callback-widget.php:378
+#: bazz-callback-widget.php:508
 msgid "The countdown will be started on"
 msgstr "Η αντίστροφη μέτρηση ξεκινάει σε"
 
-#: bazz-callback-widget.php:380
+#: bazz-callback-widget.php:511
 msgid "seconds."
 msgstr "δευτερόλεπτα"
 
-#: bazz-callback-widget.php:382
+#: bazz-callback-widget.php:512
 msgid "Set 0 and countdown functionality will be disabled"
-msgstr "Ορίστε 0 και η λειτουργία αντίστροφης μέτρησης θα απενεργοποιηθεί"
+msgstr ""
+"Ορίστε 0 και η λειτουργία αντίστροφης "
+"μέτρησης θα απενεργοποιηθεί"
 
-#: bazz-callback-widget.php:385
+#: bazz-callback-widget.php:516
 msgid "The text after sending in working hours (afternoon):"
 msgstr "Απόγευμα"
 
-#: bazz-callback-widget.php:389
+#: bazz-callback-widget.php:520
 msgid "The text after sending in NOT working hours (night):"
 msgstr "Βράδυ"
 
-#: bazz-callback-widget.php:394
+#: bazz-callback-widget.php:525
 msgid "Your clients are from Russia?"
 msgstr "Οι πελάτες σας είναι από τη Ρωσία;"
 
-#: bazz-callback-widget.php:398
+#: bazz-callback-widget.php:530
 msgid "Yes"
 msgstr "Ναί"
 
-#: bazz-callback-widget.php:401
+#: bazz-callback-widget.php:533
 msgid "No"
 msgstr "Οχι"
 
-#: bazz-callback-widget.php:406
+#: bazz-callback-widget.php:543
 msgid "Distance from the window bottom"
 msgstr "Απόσταση από το κάτω μέρος της σελίδας"
 
-#: bazz-callback-widget.php:411
+#: bazz-callback-widget.php:548
 msgid "Show on the left/right side"
 msgstr "Επιλογή εμφάνισης δεξιά / αριστερά"
 
-#: bazz-callback-widget.php:415
+#: bazz-callback-widget.php:553
 msgid "Left"
 msgstr "Αριστερά"
 
-#: bazz-callback-widget.php:418
+#: bazz-callback-widget.php:556
 msgid "Right"
 msgstr "Δεξιά"
 
-#: bazz-callback-widget.php:422
+#: bazz-callback-widget.php:563
+#: bazz-callback-widget.php:617
 msgid "Save"
 msgstr "Αποθηκεύσετε"
+
+#: bazz-callback-widget.php:584
+msgid "Open Telegram"
+msgstr "Άνοιγμα Telegram"
+
+#: bazz-callback-widget.php:587
+msgid "Restart connection"
+msgstr "Επανεκκίνηση σύνδεσης"
+
+#: bazz-callback-widget.php:587
+msgid "Connect Telegram"
+msgstr "Σύνδεση Telegram"
+
+#: bazz-callback-widget.php:588
+msgid ""
+"Connects the site through the Telegram bot. The API key is saved "
+"automatically after confirmation."
+msgstr ""
+"Συνδέει τον ιστότοπο μέσω του bot του Telegram. "
+"Το κλειδί API αποθηκεύεται αυτόματα μετά "
+"την επιβεβαίωση."
+
+#: bazz-callback-widget.php:595
+msgid "Send callback requests to Telegram"
+msgstr ""
+"Αποστολή αιτημάτων επιστροφής κλήσης στο "
+"Telegram"
+
+#: bazz-callback-widget.php:600
+msgid "Enter API key manually"
+msgstr "Εισαγωγή κλειδιού API χειροκίνητα"
+
+#: bazz-callback-widget.php:602
+msgid "API key"
+msgstr "Κλειδί API"
+
+#: bazz-callback-widget.php:605
+msgid "Leave this field empty to keep the current key."
+msgstr ""
+"Αφήστε αυτό το πεδίο κενό για να "
+"διατηρήσετε το τρέχον κλειδί."
+
+#: bazz-callback-widget.php:610
+msgid "Manage connection"
+msgstr "Διαχείριση σύνδεσης"
+
+#: bazz-callback-widget.php:611
+msgid ""
+"Disconnecting removes the stored API key from this site. Telegram "
+"notifications will stop until you connect again."
+msgstr ""
+"Η αποσύνδεση αφαιρεί το αποθηκευμένο "
+"κλειδί API από αυτόν τον ιστότοπο. Οι "
+"ειδοποιήσεις Telegram θα σταματήσουν μέχρι να "
+"συνδεθείτε ξανά."
+
+#: bazz-callback-widget.php:612
+msgid "Disconnect Telegram"
+msgstr "Αποσύνδεση Telegram"
+
+#: bazz-callback-widget.php:743
+msgid "Connected"
+msgstr "Συνδεδεμένο"
+
+#: bazz-callback-widget.php:747
+msgid "Waiting for confirmation…"
+msgstr "Αναμονή για επιβεβαίωση…"
+
+#: bazz-callback-widget.php:750
+msgid "Not connected"
+msgstr "Μη συνδεδεμένο"
+
+#: bazz-callback-widget.php:831
+msgid "Invalid registration token."
+msgstr "Μη έγκυρο διακριτικό εγγραφής."
+
+#: bazz-callback-widget.php:857
+#: bazz-callback-widget.php:867
+msgid "Invalid API key."
+msgstr "Μη έγκυρο κλειδί API."
+
+#: bazz-callback-widget.php:886
+msgid "API key saved."
+msgstr "Το κλειδί API αποθηκεύτηκε."
+
+#: bazz-callback-widget.php:901
+#: bazz-callback-widget.php:1004
+#: bazz-callback-widget.php:1038
+msgid "Invalid request. Please reload the page."
+msgstr "Μη έγκυρο αίτημα. Ανανεώστε τη σελίδα."
+
+#: bazz-callback-widget.php:905
+msgid "Telegram is already connected. Disconnect it first to connect again."
+msgstr ""
+"Το Telegram είναι ήδη συνδεδεμένο. "
+"Αποσυνδέστε το πρώτα για να συνδεθείτε "
+"ξανά."
+
+#: bazz-callback-widget.php:975
+#, php-format
+msgid "Failed to register the site in the bot: %s"
+msgstr "Αποτυχία εγγραφής του ιστότοπου στο bot: %s"
 
 #. Name of the plugin
 msgid "Bazz CallBack Widget"
@@ -178,9 +350,11 @@ msgstr "Bazz CallBack Widget"
 #. Description of the plugin
 msgid "This plugin makes a simple widget for callback on your website."
 msgstr ""
-"Αυτό το πρόσθετο τοποθετεί ένα πρόσθετο στην ιστοσελίδα σας για επανάκληση "
-"στον ιστότοπό σας"
+"Αυτό το πρόσθετο τοποθετεί ένα πρόσθετο "
+"στην ιστοσελίδα σας για επανάκληση στον "
+"ιστότοπό σας"
 
+#. URI of the plugin
 #. Author URI of the plugin
 msgid "http://viktor-web.ru"
 msgstr "http://viktor-web.ru"

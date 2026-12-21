@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Bazz CallBack Widget\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-03-19 08:55+0000\n"
-"PO-Revision-Date: 2020-03-19 09:02+0000\n"
+"POT-Creation-Date: 2026-12-21 18:54+0300\n"
+"PO-Revision-Date: 2026-12-21 18:54+0300\n"
 "Last-Translator: admin <bazz@bk.ru>\n"
 "Language-Team: Swedish\n"
 "Language: sv_SE\n"
@@ -14,161 +14,304 @@ msgstr ""
 "X-Generator: Loco https://localise.biz/\n"
 "X-Loco-Version: 2.3.1; wp-5.3.2"
 
-#: bazz-callback-widget.php:48
+#: bazz-callback-widget.php:56
 msgid ""
 "The loading is extremely high, we will call you back in the near future. "
 "Thanks!"
 msgstr "Laddningen tar extremt lång tid. Vi återkommer så fort vi kan"
 
-#: bazz-callback-widget.php:49
-msgid ""
-"Unfortunately, we don't work for now. We will call you back tomorrow! Thanks!"
-msgstr ""
-"Vi är dessvärre inte på kontoret nu, men vi hör av oss till dig inom kort"
+#: bazz-callback-widget.php:57
+msgid "Unfortunately, we don't work for now. We will call you back tomorrow! Thanks!"
+msgstr "Vi är dessvärre inte på kontoret nu, men vi hör av oss till dig inom kort"
 
-#: bazz-callback-widget.php:153
+#: bazz-callback-widget.php:168
+msgid "Could not wait for confirmation. Reload the page or try again."
+msgstr ""
+"Det gick inte att vänta på bekräftelsen. Ladda om sidan eller försök "
+"igen."
+
+#: bazz-callback-widget.php:169
+msgid "Save the API key first, then connect Telegram."
+msgstr "Spara API-nyckeln först och anslut sedan Telegram."
+
+#: bazz-callback-widget.php:170
+msgid "Sending request…"
+msgstr "Skickar begäran…"
+
+#: bazz-callback-widget.php:171
+msgid "Failed to connect Telegram."
+msgstr "Det gick inte att ansluta Telegram."
+
+#: bazz-callback-widget.php:172
+msgid "Failed to connect Telegram. Please try again."
+msgstr "Det gick inte att ansluta Telegram. Försök igen."
+
+#: bazz-callback-widget.php:173
+msgid "Disconnect Telegram? The stored API key will be removed from this site."
+msgstr ""
+"Koppla från Telegram? Den sparade API-nyckeln tas bort från den här "
+"webbplatsen."
+
+#: bazz-callback-widget.php:174
+msgid "Disconnecting…"
+msgstr "Kopplar från…"
+
+#: bazz-callback-widget.php:175
+msgid "Failed to disconnect Telegram."
+msgstr "Det gick inte att koppla från Telegram."
+
+#: bazz-callback-widget.php:176
+msgid "Failed to disconnect Telegram. Please try again."
+msgstr "Det gick inte att koppla från Telegram. Försök igen."
+
+#: bazz-callback-widget.php:193
 msgid "The client wasn't introduced"
 msgstr "Kunden blev inte introducerad"
 
-#: bazz-callback-widget.php:168
+#: bazz-callback-widget.php:208
 msgid "[FROM BAZZ WIDGET]"
 msgstr "Av Bazz Widget"
 
-#: bazz-callback-widget.php:169
+#: bazz-callback-widget.php:209
 msgid "Phone"
 msgstr "Telefon"
 
-#: bazz-callback-widget.php:170
+#: bazz-callback-widget.php:210
 msgid "Name"
 msgstr "Namn"
 
-#: bazz-callback-widget.php:171
+#: bazz-callback-widget.php:211
 msgid "From page"
 msgstr "Från sidan"
 
-#: bazz-callback-widget.php:229
+#: bazz-callback-widget.php:284
 msgid "CALL ME"
 msgstr "Ring nu"
 
-#: bazz-callback-widget.php:236
+#: bazz-callback-widget.php:291
 msgid "you"
 msgstr "dig"
 
-#: bazz-callback-widget.php:240
+#: bazz-callback-widget.php:295
 #, php-format
 msgid "We will call %s back in the near future!"
 msgstr "Vi kommer att ringa %s tillbaka inom en snar framtid!"
 
-#: bazz-callback-widget.php:253
+#: bazz-callback-widget.php:308
 #, php-format
 msgid "We will call %s back in %s seconds!"
 msgstr "Vi ringer %s tillbaka om %s sekunder!"
 
-#: bazz-callback-widget.php:261
+#: bazz-callback-widget.php:316
 msgid "Phone here"
 msgstr "Ring här"
 
-#: bazz-callback-widget.php:263
+#: bazz-callback-widget.php:318
 msgid "Call me!"
 msgstr "Ring mig!"
 
-#: bazz-callback-widget.php:267
+#: bazz-callback-widget.php:322
 msgid "Introduce yourself, and we'll call you by name"
 msgstr "Introducera dig gärna så vi vet vem vi pratar med"
 
-#: bazz-callback-widget.php:269
+#: bazz-callback-widget.php:324
 msgid "name here"
 msgstr "Namn här"
 
-#: bazz-callback-widget.php:283
+#: bazz-callback-widget.php:338
 msgid "Settings"
 msgstr "Inställningar"
 
-#: bazz-callback-widget.php:319
+#: bazz-callback-widget.php:416
+msgid "Invalid API key. The previous key was kept."
+msgstr "Ogiltig API-nyckel. Den föregående nyckeln behölls."
+
+#: bazz-callback-widget.php:436
 msgid "Hi there! This is settings of the"
 msgstr "Hej där! Det här är inställningen för att"
 
-#: bazz-callback-widget.php:320
+#: bazz-callback-widget.php:437
 msgid "Change the parameters to the your discretion."
 msgstr "Ändra parametrar"
 
-#: bazz-callback-widget.php:325
+#: bazz-callback-widget.php:440
+msgid "General"
+msgstr "Allmänt"
+
+#: bazz-callback-widget.php:441
+msgid "Telegram"
+msgstr "Telegram"
+
+#: bazz-callback-widget.php:453
 msgid "Color scheme:"
 msgstr "Färgschema"
 
-#: bazz-callback-widget.php:330
+#: bazz-callback-widget.php:458
 msgid "To send the message to:"
 msgstr "Skicka meddelandet till"
 
-#: bazz-callback-widget.php:339
+#: bazz-callback-widget.php:463
 msgid "Specify working time:"
 msgstr "Specifiera arbetstid"
 
-#: bazz-callback-widget.php:369
+#: bazz-callback-widget.php:498
 #, php-format
 msgid "The working day with %s h to %s h"
 msgstr "Arbetsdagen %s h till %s h"
 
-#: bazz-callback-widget.php:373
+#: bazz-callback-widget.php:502
 msgid "*The time zone is using WordPress settings."
 msgstr "*Tidszonen använder inställningar för WordPress."
 
-#: bazz-callback-widget.php:374
+#: bazz-callback-widget.php:503
 #, php-format
 msgid "For now is %s"
 msgstr "Det är nu %s"
 
-#: bazz-callback-widget.php:378
+#: bazz-callback-widget.php:508
 msgid "The countdown will be started on"
 msgstr "Nedräkningen kommer starta om"
 
-#: bazz-callback-widget.php:380
+#: bazz-callback-widget.php:511
 msgid "seconds."
 msgstr "sekunder"
 
-#: bazz-callback-widget.php:382
+#: bazz-callback-widget.php:512
 msgid "Set 0 and countdown functionality will be disabled"
 msgstr "Välj 0 och nedräkningsfunktionen kommer bli otillgänlig"
 
-#: bazz-callback-widget.php:385
+#: bazz-callback-widget.php:516
 msgid "The text after sending in working hours (afternoon):"
 msgstr "Texten efter att ha skickats in arbetstid (eftermiddag):"
 
-#: bazz-callback-widget.php:389
+#: bazz-callback-widget.php:520
 msgid "The text after sending in NOT working hours (night):"
 msgstr "Texten efter att ha skickats in INTE arbetstid (natt):"
 
-#: bazz-callback-widget.php:394
+#: bazz-callback-widget.php:525
 msgid "Your clients are from Russia?"
 msgstr "Dina klienter är från Ryssland"
 
-#: bazz-callback-widget.php:398
+#: bazz-callback-widget.php:530
 msgid "Yes"
 msgstr "Ja"
 
-#: bazz-callback-widget.php:401
+#: bazz-callback-widget.php:533
 msgid "No"
 msgstr "Nej"
 
-#: bazz-callback-widget.php:406
+#: bazz-callback-widget.php:543
 msgid "Distance from the window bottom"
 msgstr "Distans från fönstrets botten"
 
-#: bazz-callback-widget.php:411
+#: bazz-callback-widget.php:548
 msgid "Show on the left/right side"
 msgstr "Visa på vänster/höger sida"
 
-#: bazz-callback-widget.php:415
+#: bazz-callback-widget.php:553
 msgid "Left"
 msgstr "Vänster"
 
-#: bazz-callback-widget.php:418
+#: bazz-callback-widget.php:556
 msgid "Right"
 msgstr "Höger"
 
-#: bazz-callback-widget.php:422
+#: bazz-callback-widget.php:563
+#: bazz-callback-widget.php:617
 msgid "Save"
 msgstr "Spara"
+
+#: bazz-callback-widget.php:584
+msgid "Open Telegram"
+msgstr "Öppna Telegram"
+
+#: bazz-callback-widget.php:587
+msgid "Restart connection"
+msgstr "Starta om anslutningen"
+
+#: bazz-callback-widget.php:587
+msgid "Connect Telegram"
+msgstr "Anslut Telegram"
+
+#: bazz-callback-widget.php:588
+msgid ""
+"Connects the site through the Telegram bot. The API key is saved "
+"automatically after confirmation."
+msgstr ""
+"Ansluter webbplatsen via Telegram-boten. API-nyckeln sparas automatiskt efter "
+"bekräftelse."
+
+#: bazz-callback-widget.php:595
+msgid "Send callback requests to Telegram"
+msgstr "Skicka återringningsförfrågningar till Telegram"
+
+#: bazz-callback-widget.php:600
+msgid "Enter API key manually"
+msgstr "Ange API-nyckel manuellt"
+
+#: bazz-callback-widget.php:602
+msgid "API key"
+msgstr "API-nyckel"
+
+#: bazz-callback-widget.php:605
+msgid "Leave this field empty to keep the current key."
+msgstr "Lämna fältet tomt för att behålla den aktuella nyckeln."
+
+#: bazz-callback-widget.php:610
+msgid "Manage connection"
+msgstr "Hantera anslutning"
+
+#: bazz-callback-widget.php:611
+msgid ""
+"Disconnecting removes the stored API key from this site. Telegram "
+"notifications will stop until you connect again."
+msgstr ""
+"När du kopplar från tas den sparade API-nyckeln bort från den här "
+"webbplatsen. Telegram-aviseringar upphör tills du ansluter igen."
+
+#: bazz-callback-widget.php:612
+msgid "Disconnect Telegram"
+msgstr "Koppla från Telegram"
+
+#: bazz-callback-widget.php:743
+msgid "Connected"
+msgstr "Ansluten"
+
+#: bazz-callback-widget.php:747
+msgid "Waiting for confirmation…"
+msgstr "Väntar på bekräftelse…"
+
+#: bazz-callback-widget.php:750
+msgid "Not connected"
+msgstr "Inte ansluten"
+
+#: bazz-callback-widget.php:831
+msgid "Invalid registration token."
+msgstr "Ogiltig registreringstoken."
+
+#: bazz-callback-widget.php:857
+#: bazz-callback-widget.php:867
+msgid "Invalid API key."
+msgstr "Ogiltig API-nyckel."
+
+#: bazz-callback-widget.php:886
+msgid "API key saved."
+msgstr "API-nyckeln har sparats."
+
+#: bazz-callback-widget.php:901
+#: bazz-callback-widget.php:1004
+#: bazz-callback-widget.php:1038
+msgid "Invalid request. Please reload the page."
+msgstr "Ogiltig begäran. Ladda om sidan."
+
+#: bazz-callback-widget.php:905
+msgid "Telegram is already connected. Disconnect it first to connect again."
+msgstr "Telegram är redan anslutet. Koppla från det först för att ansluta igen."
+
+#: bazz-callback-widget.php:975
+#, php-format
+msgid "Failed to register the site in the bot: %s"
+msgstr "Det gick inte att registrera webbplatsen i boten: %s"
 
 #. Name of the plugin
 msgid "Bazz CallBack Widget"
@@ -177,7 +320,8 @@ msgstr "Bazz Callbaсk Widget"
 #. Description of the plugin
 msgid "This plugin makes a simple widget for callback on your website."
 msgstr ""
-"Det här pluginet skapar en enkel widget för tillbakaringning på din webbplats"
+"Det här pluginet skapar en enkel widget för tillbakaringning på din "
+"webbplats"
 
 #. URI of the plugin
 #. Author URI of the plugin

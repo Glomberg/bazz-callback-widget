@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Bazz CallBack Widget\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-03-19 08:55+0000\n"
-"PO-Revision-Date: 2020-03-19 08:58+0000\n"
+"POT-Creation-Date: 2026-12-21 18:54+0300\n"
+"PO-Revision-Date: 2026-12-21 18:54+0300\n"
 "Last-Translator: admin <bazz@bk.ru>\n"
 "Language-Team: Spanish (Spain)\n"
 "Language: es_ES\n"
@@ -14,164 +14,304 @@ msgstr ""
 "X-Generator: Loco https://localise.biz/\n"
 "X-Loco-Version: 2.3.1; wp-5.3.2"
 
-#: bazz-callback-widget.php:48
+#: bazz-callback-widget.php:56
 msgid ""
 "The loading is extremely high, we will call you back in the near future. "
 "Thanks!"
 msgstr ""
-"Todos nuestros operadores estan ocupados, le devolveremos la llamada lo "
-"antes posible. ¡Gracias!"
+"Todos nuestros operadores estan ocupados, le devolveremos la llamada lo antes "
+"posible. ¡Gracias!"
 
-#: bazz-callback-widget.php:49
-msgid ""
-"Unfortunately, we don't work for now. We will call you back tomorrow! Thanks!"
+#: bazz-callback-widget.php:57
+msgid "Unfortunately, we don't work for now. We will call you back tomorrow! Thanks!"
 msgstr ""
 "En este momento no estamos disponibles. Le llamaremos lo antes posible. "
 "¡Gracias!"
 
-#: bazz-callback-widget.php:153
+#: bazz-callback-widget.php:168
+msgid "Could not wait for confirmation. Reload the page or try again."
+msgstr "No se pudo esperar la confirmación. Recarga la página o inténtalo de nuevo."
+
+#: bazz-callback-widget.php:169
+msgid "Save the API key first, then connect Telegram."
+msgstr "Guarda primero la clave API y luego conecta Telegram."
+
+#: bazz-callback-widget.php:170
+msgid "Sending request…"
+msgstr "Enviando solicitud…"
+
+#: bazz-callback-widget.php:171
+msgid "Failed to connect Telegram."
+msgstr "No se pudo conectar Telegram."
+
+#: bazz-callback-widget.php:172
+msgid "Failed to connect Telegram. Please try again."
+msgstr "No se pudo conectar Telegram. Inténtalo de nuevo."
+
+#: bazz-callback-widget.php:173
+msgid "Disconnect Telegram? The stored API key will be removed from this site."
+msgstr "¿Desconectar Telegram? La clave API guardada se eliminará de este sitio."
+
+#: bazz-callback-widget.php:174
+msgid "Disconnecting…"
+msgstr "Desconectando…"
+
+#: bazz-callback-widget.php:175
+msgid "Failed to disconnect Telegram."
+msgstr "No se pudo desconectar Telegram."
+
+#: bazz-callback-widget.php:176
+msgid "Failed to disconnect Telegram. Please try again."
+msgstr "No se pudo desconectar Telegram. Inténtalo de nuevo."
+
+#: bazz-callback-widget.php:193
 msgid "The client wasn't introduced"
 msgstr "El cliente no fue presentado"
 
-#: bazz-callback-widget.php:168
+#: bazz-callback-widget.php:208
 msgid "[FROM BAZZ WIDGET]"
 msgstr "[DESDE BAZZ WIDGET]"
 
-#: bazz-callback-widget.php:169
+#: bazz-callback-widget.php:209
 msgid "Phone"
 msgstr "Teléfono"
 
-#: bazz-callback-widget.php:170
+#: bazz-callback-widget.php:210
 msgid "Name"
 msgstr "Nombre"
 
-#: bazz-callback-widget.php:171
+#: bazz-callback-widget.php:211
 msgid "From page"
 msgstr "De la página"
 
-#: bazz-callback-widget.php:229
+#: bazz-callback-widget.php:284
 msgid "CALL ME"
 msgstr "Llámeme ahora"
 
-#: bazz-callback-widget.php:236
+#: bazz-callback-widget.php:291
 msgid "you"
 msgstr "Usted"
 
-#: bazz-callback-widget.php:240
+#: bazz-callback-widget.php:295
 #, php-format
 msgid "We will call %s back in the near future!"
 msgstr "Le devolveremos la llamada %s lo antes posible."
 
-#: bazz-callback-widget.php:253
+#: bazz-callback-widget.php:308
 #, php-format
 msgid "We will call %s back in %s seconds!"
 msgstr "Le devolveremos la llamada %s en %s secundos."
 
-#: bazz-callback-widget.php:261
+#: bazz-callback-widget.php:316
 msgid "Phone here"
 msgstr "teléfono aquí"
 
-#: bazz-callback-widget.php:263
+#: bazz-callback-widget.php:318
 msgid "Call me!"
 msgstr "Llámeme"
 
-#: bazz-callback-widget.php:267
+#: bazz-callback-widget.php:322
 msgid "Introduce yourself, and we'll call you by name"
 msgstr "Indicanos su nombre."
 
-#: bazz-callback-widget.php:269
+#: bazz-callback-widget.php:324
 msgid "name here"
 msgstr "escriba aquí su nombre"
 
-#: bazz-callback-widget.php:283
+#: bazz-callback-widget.php:338
 msgid "Settings"
 msgstr "Ajustes"
 
-#: bazz-callback-widget.php:319
+#: bazz-callback-widget.php:416
+msgid "Invalid API key. The previous key was kept."
+msgstr "Clave API no válida. Se conservó la clave anterior."
+
+#: bazz-callback-widget.php:436
 msgid "Hi there! This is settings of the"
 msgstr "Hola! Esta es la configuración de"
 
-#: bazz-callback-widget.php:320
+#: bazz-callback-widget.php:437
 msgid "Change the parameters to the your discretion."
 msgstr "Personaliza los parámetros."
 
-#: bazz-callback-widget.php:325
+#: bazz-callback-widget.php:440
+msgid "General"
+msgstr "General"
+
+#: bazz-callback-widget.php:441
+msgid "Telegram"
+msgstr "Telegram"
+
+#: bazz-callback-widget.php:453
 msgid "Color scheme:"
 msgstr "Esquema de colores:"
 
-#: bazz-callback-widget.php:330
+#: bazz-callback-widget.php:458
 msgid "To send the message to:"
 msgstr "Para enviar el mensaje a:"
 
-#: bazz-callback-widget.php:339
+#: bazz-callback-widget.php:463
 msgid "Specify working time:"
 msgstr "Especifique el horario de trabajo:"
 
-#: bazz-callback-widget.php:369
+#: bazz-callback-widget.php:498
 #, php-format
 msgid "The working day with %s h to %s h"
 msgstr "Nuestro horario de trabajo es: %s h a %s h"
 
-#: bazz-callback-widget.php:373
+#: bazz-callback-widget.php:502
 msgid "*The time zone is using WordPress settings."
 msgstr "*La zona horaria usa la configuración de WordPress."
 
-#: bazz-callback-widget.php:374
+#: bazz-callback-widget.php:503
 #, php-format
 msgid "For now is %s"
 msgstr "Ahora son las %s"
 
-#: bazz-callback-widget.php:378
+#: bazz-callback-widget.php:508
 msgid "The countdown will be started on"
 msgstr "La cuenta atrás se iniciará"
 
-#: bazz-callback-widget.php:380
+#: bazz-callback-widget.php:511
 msgid "seconds."
 msgstr "segundos."
 
-#: bazz-callback-widget.php:382
+#: bazz-callback-widget.php:512
 msgid "Set 0 and countdown functionality will be disabled"
 msgstr "Establece 0 y la cuenta atrás se desactivará"
 
-#: bazz-callback-widget.php:385
+#: bazz-callback-widget.php:516
 msgid "The text after sending in working hours (afternoon):"
 msgstr "El texto en horario de tarde:"
 
-#: bazz-callback-widget.php:389
+#: bazz-callback-widget.php:520
 msgid "The text after sending in NOT working hours (night):"
 msgstr "El texto fuera de horario de tarde:"
 
-#: bazz-callback-widget.php:394
+#: bazz-callback-widget.php:525
 msgid "Your clients are from Russia?"
 msgstr "Sus clientes son de Rusia?"
 
-#: bazz-callback-widget.php:398
+#: bazz-callback-widget.php:530
 msgid "Yes"
 msgstr "Sí"
 
-#: bazz-callback-widget.php:401
+#: bazz-callback-widget.php:533
 msgid "No"
 msgstr "No"
 
-#: bazz-callback-widget.php:406
+#: bazz-callback-widget.php:543
 msgid "Distance from the window bottom"
 msgstr "Distancia desde la base de la ventana"
 
-#: bazz-callback-widget.php:411
+#: bazz-callback-widget.php:548
 msgid "Show on the left/right side"
 msgstr "Mostrar en el lado izquierdo / derecho"
 
-#: bazz-callback-widget.php:415
+#: bazz-callback-widget.php:553
 msgid "Left"
 msgstr "Izquierda"
 
-#: bazz-callback-widget.php:418
+#: bazz-callback-widget.php:556
 msgid "Right"
 msgstr "Derecha"
 
-#: bazz-callback-widget.php:422
+#: bazz-callback-widget.php:563
+#: bazz-callback-widget.php:617
 msgid "Save"
 msgstr "Guardar"
+
+#: bazz-callback-widget.php:584
+msgid "Open Telegram"
+msgstr "Abrir Telegram"
+
+#: bazz-callback-widget.php:587
+msgid "Restart connection"
+msgstr "Reiniciar conexión"
+
+#: bazz-callback-widget.php:587
+msgid "Connect Telegram"
+msgstr "Conectar Telegram"
+
+#: bazz-callback-widget.php:588
+msgid ""
+"Connects the site through the Telegram bot. The API key is saved "
+"automatically after confirmation."
+msgstr ""
+"Conecta el sitio a través del bot de Telegram. La clave API se guarda "
+"automáticamente tras la confirmación."
+
+#: bazz-callback-widget.php:595
+msgid "Send callback requests to Telegram"
+msgstr "Enviar solicitudes de devolución de llamada a Telegram"
+
+#: bazz-callback-widget.php:600
+msgid "Enter API key manually"
+msgstr "Introducir la clave API manualmente"
+
+#: bazz-callback-widget.php:602
+msgid "API key"
+msgstr "Clave API"
+
+#: bazz-callback-widget.php:605
+msgid "Leave this field empty to keep the current key."
+msgstr "Deja este campo vacío para conservar la clave actual."
+
+#: bazz-callback-widget.php:610
+msgid "Manage connection"
+msgstr "Gestionar conexión"
+
+#: bazz-callback-widget.php:611
+msgid ""
+"Disconnecting removes the stored API key from this site. Telegram "
+"notifications will stop until you connect again."
+msgstr ""
+"Al desconectar se eliminará la clave API guardada en este sitio. Las "
+"notificaciones de Telegram se detendrán hasta que vuelvas a conectar."
+
+#: bazz-callback-widget.php:612
+msgid "Disconnect Telegram"
+msgstr "Desconectar Telegram"
+
+#: bazz-callback-widget.php:743
+msgid "Connected"
+msgstr "Conectado"
+
+#: bazz-callback-widget.php:747
+msgid "Waiting for confirmation…"
+msgstr "Esperando confirmación…"
+
+#: bazz-callback-widget.php:750
+msgid "Not connected"
+msgstr "No conectado"
+
+#: bazz-callback-widget.php:831
+msgid "Invalid registration token."
+msgstr "Token de registro no válido."
+
+#: bazz-callback-widget.php:857
+#: bazz-callback-widget.php:867
+msgid "Invalid API key."
+msgstr "Clave API no válida."
+
+#: bazz-callback-widget.php:886
+msgid "API key saved."
+msgstr "Clave API guardada."
+
+#: bazz-callback-widget.php:901
+#: bazz-callback-widget.php:1004
+#: bazz-callback-widget.php:1038
+msgid "Invalid request. Please reload the page."
+msgstr "Solicitud no válida. Recarga la página."
+
+#: bazz-callback-widget.php:905
+msgid "Telegram is already connected. Disconnect it first to connect again."
+msgstr "Telegram ya está conectado. Desconéctalo primero para volver a conectarlo."
+
+#: bazz-callback-widget.php:975
+#, php-format
+msgid "Failed to register the site in the bot: %s"
+msgstr "No se pudo registrar el sitio en el bot: %s"
 
 #. Name of the plugin
 msgid "Bazz CallBack Widget"
